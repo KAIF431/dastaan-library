@@ -30,10 +30,40 @@
         });
     }
 
+    const LABELS = { dark: '🌙 Dark Gold theme on', cream: '📜 Cream Sepia theme on' };
+    let toastTimer;
+    function showToast(text) {
+        let t = document.getElementById('themeToast');
+        if (!t) {
+            t = document.createElement('div');
+            t.id = 'themeToast';
+            t.setAttribute('role', 'status');
+            t.setAttribute('aria-live', 'polite');
+            document.body.appendChild(t);
+        }
+        t.textContent = text;
+        requestAnimationFrame(() => t.classList.add('show'));
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
     window.setTheme = function (themeId) {
         if (!THEMES.includes(themeId)) themeId = 'dark';
+        if (themeId === getTheme() && document.documentElement.getAttribute('data-theme') === themeId) return;
         localStorage.setItem(THEME_KEY, themeId);
-        applySettings();
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const root = document.documentElement;
+        if (!reduce && document.startViewTransition) {
+            // Whole page crossfades from the old theme to the new one
+            document.startViewTransition(applySettings);
+        } else if (!reduce) {
+            root.classList.add('theme-anim');
+            applySettings();
+            setTimeout(() => root.classList.remove('theme-anim'), 700);
+        } else {
+            applySettings();
+        }
+        showToast(LABELS[themeId]);
     };
 
     applySettings();

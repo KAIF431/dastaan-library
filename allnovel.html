@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>try { var t = localStorage.getItem('selectedTheme'); document.documentElement.setAttribute('data-theme', t === 'cream' ? 'cream' : 'dark'); } catch (e) {}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dastaan | Sukoon-e-Dil | Elite Library</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
@@ -505,22 +506,9 @@
         <div class="mt-20 pt-10 border-t border-white/5 text-center text-[10px] tracking-[0.5em] opacity-30 uppercase">&copy; 2026 Dastaan Sukoon-e-Dil.</div>
     </footer>
 
-    <button id="themeToggle" title="Toggle Mode"></button>
     <button type="button" id="backToTop" aria-label="Back to top" style="border:none;">↑</button>
 
     <script>
-        const themeToggle = document.getElementById('themeToggle');
-        const body = document.documentElement;
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        body.setAttribute('data-theme', savedTheme);
-
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
-
         const dot = document.getElementById("cursorDot");
         const outline = document.getElementById("cursorOutline");
         window.addEventListener("mousemove", (e) => {
