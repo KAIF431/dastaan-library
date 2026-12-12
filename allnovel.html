@@ -7,6 +7,7 @@
         /* Smooth page-to-page fade (Chrome/Edge/Safari); same dark/cream base colour on both pages, so no white flash */
         @view-transition { navigation: auto; }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+        ::view-transition-group(novel-cover) { animation-duration: 0.6s; animation-timing-function: ease; }
         html { background: #0c0907; }
         html.page-in body { animation: dastaanPageIn 0.6s ease both; }
         @keyframes dastaanPageIn { from { opacity: 0; } to { opacity: 1; } }
@@ -346,7 +347,7 @@
                     <!-- ACTION BUTTONS -->
                     <div class="pt-6 flex flex-wrap gap-4 justify-center lg:justify-start">
                         <a href="https://kaif431.github.io/parda-aur-mijaaz/home.html" class="px-10 py-4 bg-gold text-black text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:bg-white hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(197,160,89,0.4)]">📖 Read Masterpiece</a>
-                        <a href="https://kaif431.github.io/parda-aur-mijaaz/#chapters-gateway" class="px-10 py-4 border border-gold text-gold text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:bg-gold hover:text-black hover:scale-105 transition-all duration-300">📚 Explore 12 Chapters</a>
+                        <a href="https://kaif431.github.io/parda-aur-mijaaz/home.html#chapters" class="px-10 py-4 border border-gold text-gold text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:bg-gold hover:text-black hover:scale-105 transition-all duration-300">📚 Explore 12 Chapters</a>
                     </div>
 
                 </div>
@@ -689,6 +690,15 @@
                 setTimeout(() => { el.textContent = quotes[i]; el.style.opacity = '1'; }, 1000);
             }, 6000);
         })();
+
+        // Opening a novel: its cover glides into the novel's home page (same view-transition-name there)
+        document.querySelectorAll('a[href*="kaif431.github.io/"]').forEach(a => a.addEventListener('click', () => {
+            const box = a.closest('.novel-card, section');
+            const img = box && box.querySelector('img');
+            document.querySelectorAll('img').forEach(i => { i.style.viewTransitionName = ''; });
+            if (img) img.style.viewTransitionName = 'novel-cover';
+        }));
+        window.addEventListener('pageshow', () => { document.querySelectorAll('img').forEach(i => { i.style.viewTransitionName = ''; }); });
 
         // Older browsers: fade out before going back to the entry page (newer ones use @view-transition)
         document.querySelectorAll('a[href="index.html"]').forEach(a => a.addEventListener('click', (e) => {
