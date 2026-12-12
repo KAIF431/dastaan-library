@@ -148,13 +148,49 @@
         html .novel-card, html .novel-card.reveal {
             transition: opacity 1s ease, transform 1s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.4s ease, box-shadow 0.5s ease, background-color 0.4s ease !important;
         }
-        /* Every cover sits in the same 3:4 frame, always in colour */
+        /* Every cover sits in the same 3:4 frame. Covers start "locked" (grey, dim, with a lock);
+           hover on a laptop, or the first tap on a phone, unlocks them into full colour */
         .novel-card .cover { aspect-ratio: 3 / 4; overflow: hidden; position: relative; background: rgba(0,0,0,0.25); }
         .novel-card img {
-            width: 100%; height: 100%; object-fit: cover; object-position: top center;
-            display: block; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+            filter: grayscale(100%) brightness(0.85); opacity: 0.75;
+            transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
         }
-        .novel-card:hover img { transform: scale(1.05); }
+        .novel-card.unlocked img { filter: none; opacity: 1; transform: scale(1.05); }
+        .lock-badge {
+            position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+            transition: opacity 0.6s ease 0.25s;
+        }
+        .lock-ring {
+            width: 62px; height: 62px; border-radius: 50%; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(3, 34, 25, 0.55); border: 1px solid rgba(197, 160, 89, 0.7); color: var(--vintage-gold);
+            backdrop-filter: blur(3px); box-shadow: 0 0 28px rgba(197, 160, 89, 0.25);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .lock-ring svg { width: 26px; height: 26px; position: absolute; transition: opacity 0.3s ease, transform 0.4s ease; }
+        .lock-ring .lk-open { opacity: 0; transform: translateY(-3px); }
+        .lock-hint {
+            font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 700; color: var(--vintage-gold);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); display: none;
+        }
+        .novel-card.unlocked .lock-ring { transform: scale(1.15); }
+        .novel-card.unlocked .lk-closed { opacity: 0; }
+        .novel-card.unlocked .lk-open { opacity: 1; transform: none; }
+        .novel-card.unlocked .lock-badge { opacity: 0; }
+        @media (hover: hover) {
+            .novel-card:hover img { filter: none; opacity: 1; transform: scale(1.05); }
+            .novel-card:hover .lock-ring { transform: scale(1.15); }
+            .novel-card:hover .lk-closed { opacity: 0; }
+            .novel-card:hover .lk-open { opacity: 1; transform: none; }
+            .novel-card:hover .lock-badge { opacity: 0; }
+        }
+        @media (hover: none) { .lock-hint { display: block; } }
+        @media (prefers-reduced-motion: reduce) {
+            .novel-card img, .lock-badge, .lock-ring, .lock-ring svg { transition-duration: 0.01s; transition-delay: 0s; }
+            .novel-card.unlocked img, .novel-card:hover img { transform: none; }
+        }
         .novel-card.has-link { cursor: pointer; }
         /* Keep every Read Now button on the same line across a row */
         .novel-card > .p-10 { flex: 1; display: flex; flex-direction: column; }
@@ -615,18 +651,32 @@
         }
         window.addEventListener("scroll", handleScroll);
 
-        // Whole card opens the novel (cards without a link, like Coming Soon, stay as they are)
-        document.querySelectorAll('.novel-card').forEach(card => {
+        // Locked covers: grey with a lock until you hover (laptop) or tap once (phone).
+        // Once unlocked, a click or second tap anywhere on the card opens the novel; Read Now always opens it.
+        const LOCK_SVG = '<svg class="lk-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+                       + '<svg class="lk-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-1.9"/></svg>';
+        const canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+        const allCards = document.querySelectorAll('.novel-card');
+        allCards.forEach(card => {
+            const cover = card.querySelector('.cover');
+            if (cover) cover.insertAdjacentHTML('beforeend', '<div class="lock-badge"><div class="lock-ring">' + LOCK_SVG + '</div><span class="lock-hint">Tap to unlock</span></div>');
             const link = card.querySelector('a.btn-elite');
-            if (!link) return;
-            card.classList.add('has-link');
+            if (link) card.classList.add('has-link');
             card.addEventListener('click', e => {
                 if (e.target.closest('a, button')) return;
                 if (window.getSelection && String(window.getSelection())) return;
+                if (!canHover && !card.classList.contains('unlocked')) {
+                    allCards.forEach(c => c.classList.remove('unlocked'));
+                    card.classList.add('unlocked');
+                    return;
+                }
+                if (!link) return;
                 if (e.ctrlKey || e.metaKey || e.button === 1) window.open(link.href, '_blank', 'noopener');
                 else link.click();
             });
         });
+        // Coming back with the Back button: lock the covers again
+        window.addEventListener('pageshow', () => allCards.forEach(c => c.classList.remove('unlocked')));
 
         // Our Impact numbers count up once when the section comes into view
         (function () {
