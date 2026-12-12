@@ -148,11 +148,30 @@
         html .novel-card, html .novel-card.reveal {
             transition: opacity 1s ease, transform 1s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.4s ease, box-shadow 0.5s ease, background-color 0.4s ease !important;
         }
+        /* Every cover sits in the same 3:4 frame, always in colour */
+        .novel-card .cover { aspect-ratio: 3 / 4; overflow: hidden; position: relative; background: rgba(0,0,0,0.25); }
         .novel-card img {
-            width: 100%; height: 380px; object-fit: cover;
-            filter: grayscale(100%); opacity: 0.75; transition: 0.8s;
+            width: 100%; height: 100%; object-fit: cover; object-position: top center;
+            display: block; transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
         }
-        .novel-card:hover img { filter: grayscale(0%); opacity: 1; transform: scale(1.08); }
+        .novel-card:hover img { transform: scale(1.05); }
+        .novel-card.has-link { cursor: pointer; }
+        /* Keep every Read Now button on the same line across a row */
+        .novel-card > .p-10 { flex: 1; display: flex; flex-direction: column; }
+        .novel-card > .p-10 > :last-child { margin-top: auto; }
+        .card-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 18px; }
+        .card-tag {
+            font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700;
+            padding: 4px 10px; border-radius: 999px;
+            border: 1px solid rgba(197, 160, 89, 0.35); color: var(--vintage-gold);
+        }
+        .card-tag.status { background: var(--vintage-gold); color: #032219; border-color: var(--vintage-gold); }
+        .cover .cover-badge {
+            position: absolute; top: 14px; left: 14px; z-index: 2;
+            font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;
+            padding: 5px 12px; border-radius: 999px; background: rgba(3, 34, 25, 0.85); color: var(--vintage-gold);
+            border: 1px solid rgba(197, 160, 89, 0.5); backdrop-filter: blur(4px);
+        }
 
         .btn-elite {
             position: relative; display: inline-block; padding: 12px 30px;
@@ -222,7 +241,6 @@
             body { cursor: auto; }
             .text-7xl { font-size: 3.5rem; line-height: 1; }
             .text-9xl { font-size: 4.5rem; line-height: 1; }
-            .novel-card img { height: 260px; }
             #themeToggle { left: 20px; bottom: 20px; width: 45px; height: 45px; }
             #backToTop { right: 20px; bottom: 20px; width: 45px; height: 45px; }
         }
@@ -249,9 +267,30 @@
         html[data-theme="cream"] ::-webkit-scrollbar-thumb { background: var(--accent-gold); }
         /* Anchor links land below the sticky menu */
         #novelGrid, #authors-section, #stats-section { scroll-margin-top: 130px; } /* extra 40px covers the reveal slide-up */
-        /* Phones and tablets can't hover, so show covers in colour there */
-        @media (hover: none) {
-            .novel-card img { filter: none; opacity: 1; }
+        /* Our Impact */
+        .impact-card {
+            position: relative; padding: 36px 20px 30px; border-radius: 18px;
+            border: 1px solid rgba(197, 160, 89, 0.18); background: rgba(255, 255, 255, 0.02);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+        }
+        .impact-card:hover { border-color: rgba(197, 160, 89, 0.6); box-shadow: 0 0 36px rgba(197, 160, 89, 0.15); }
+        .impact-icon {
+            width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(197, 160, 89, 0.4); color: var(--vintage-gold);
+            box-shadow: 0 0 24px rgba(197, 160, 89, 0.12);
+        }
+        .impact-icon svg { width: 22px; height: 22px; }
+        .impact-num { font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+        .impact-promise span + span::before { content: "\00B7"; margin: 0 12px; color: var(--vintage-gold); }
+        html[data-theme="cream"] .impact-card { background: rgba(255, 255, 255, 0.45); border-color: rgba(140, 105, 45, 0.25); }
+        html[data-theme="cream"] .impact-card:hover { border-color: rgba(140, 105, 45, 0.6); box-shadow: 0 10px 30px rgba(140, 105, 45, 0.15); }
+        html[data-theme="cream"] .impact-icon { border-color: rgba(140, 105, 45, 0.45); }
+        html[data-theme="cream"] .card-tag { border-color: rgba(140, 105, 45, 0.4); }
+        @media (max-width: 640px) {
+            .impact-card { padding: 26px 12px 22px; }
+            .impact-promise span { display: block; }
+            .impact-promise span + span::before { content: none; }
         }
     </style>
     <link rel="stylesheet" href="theme.css">
@@ -377,77 +416,83 @@
                  Link aane par neeche wala <span ...>Coming Soon</span> hata kar yeh likh dena:
                  <a href="NOVEL-KI-LINK" class="btn-elite">Read Now</a> -->
             <div class="novel-card reveal rounded-xl" data-category="top">
-                <img src="tawaaf_e_zanjeer.jpg" alt="Tawaaf-e-Zanjeer cover" loading="lazy">
+                <div class="cover"><span class="cover-badge">✨ New Release</span><img src="tawaaf_e_zanjeer.jpg" alt="Tawaaf-e-Zanjeer cover" loading="lazy"></div>
                 <div class="p-10 text-center">
-                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text tracking-widest uppercase font-bold">✨ New Release</span></div>
                     <h3 class="text-3xl serif italic gold-text">Tawaaf-e-Zanjeer</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Mohammad</p>
+                    <div class="card-tags"><span class="card-tag">Romance</span><span class="card-tag">Mystery</span></div>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When the chains of the past circle back again, even love becomes a secret.</p>
                     <span class="btn-elite coming-soon" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
                 </div>
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="top">
-                <img src="peere_kamil.jpg" alt="Peer-e-Kamil cover" loading="lazy">
+                <div class="cover"><img src="peere_kamil.jpg" alt="Peer-e-Kamil cover" loading="lazy"></div>
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.9</span></div>
                     <h3 class="text-3xl serif italic gold-text">Peer-e-Kamil</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Umera Ahmed</p>
+                    <div class="card-tags"><span class="card-tag">Spiritual</span><span class="card-tag">Romance</span></div>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When lost travellers find guidance, every darkness turns into light.</p>
                     <a href="https://kaif431.github.io/Peer--e--Kamil/" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="top">
-                <img src="parda_aur_mijaaz.jpg" alt="Parda aur Mijaaz cover" loading="lazy">
+                <div class="cover"><img src="parda_aur_mijaaz.jpg" alt="Parda aur Mijaaz cover" loading="lazy"></div>
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.8</span></div>
                     <h3 class="text-3xl serif italic gold-text">Parda aur Mijaaz</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Mohammad</p>
+                    <div class="card-tags"><span class="card-tag">Spiritual</span><span class="card-tag">Social Drama</span><span class="card-tag status">Complete</span></div>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When modesty becomes the soul's ornament, the heart blossoms on its own.</p>
                     <a href="https://kaif431.github.io/parda-aur-mijaaz" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="aabe-hayat.jpg" alt="Aab-e-Hayat cover" loading="lazy">
+                <div class="cover"><img src="aabe-hayat.jpg" alt="Aab-e-Hayat cover" loading="lazy"></div>
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.7</span></div>
                     <h3 class="text-3xl serif italic gold-text">Aab-e-Hayat</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Umera Ahmed</p>
+                    <div class="card-tags"><span class="card-tag">Spiritual</span><span class="card-tag">Romance</span></div>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When life takes shape in the shade of faith, every trial becomes a new blessing.</p>
                     <a href="https://kaif431.github.io/Aab--e--Hayat/" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="ishq_aatish.jpg" alt="Ishq-e-Aatish cover" loading="lazy">
+                <div class="cover"><img src="ishq_aatish.jpg" alt="Ishq-e-Aatish cover" loading="lazy"></div>
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★☆</span><span class="text-[11px] opacity-40 font-bold">4.4</span></div>
                     <h3 class="text-3xl serif italic gold-text">Ishq-e-Aatish</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Sadiya Rajpoot</p>
+                    <div class="card-tags"><span class="card-tag">Romance</span></div>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When love and pride stand face to face, every spark becomes a story.</p>
                     <a href="https://kaif431.github.io/Ishq-e-Aatish/" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="namal.jpg" alt="Namal cover" loading="lazy">
+                <div class="cover"><img src="namal.jpg" alt="Namal cover" loading="lazy"></div>
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.6</span></div>
                     <h3 class="text-3xl serif italic gold-text">Namal</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Nemrah Ahmed</p>
+                    <div class="card-tags"><span class="card-tag">Mystery</span><span class="card-tag">Thriller</span></div>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When the journey for justice and truth begins, every hidden secret comes to light.</p>
                     <a href="https://kaif431.github.io/Namal/" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="amarbail.jpg" alt="Amar Bail cover" loading="lazy">
+                <div class="cover"><img src="amarbail.jpg" alt="Amar Bail cover" loading="lazy"></div>
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★☆</span><span class="text-[11px] opacity-40 font-bold">4.3</span></div>
                     <h3 class="text-3xl serif italic gold-text">Amar Bail</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Umera Ahmed</p>
+                    <div class="card-tags"><span class="card-tag">Romance</span><span class="card-tag">Social Drama</span></div>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">Some loves are like an undying vine: even when broken, they cling to the soul.</p>
                     <a href="https://kaif431.github.io/Amarbail/" class="btn-elite">Read Now</a>
                 </div>
@@ -512,11 +557,17 @@
     </div>
 </section>
 
-    <section id="stats-section" class="max-w-6xl mx-auto py-24 px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center reveal">
-        <div><p class="text-4xl gold-text serif mb-2">7</p><p class="text-[9px] tracking-widest uppercase opacity-40">Masterpieces</p></div>
-        <div><p class="text-4xl gold-text serif mb-2">35k</p><p class="text-[9px] tracking-widest uppercase opacity-40">Active Readers</p></div>
-        <div><p class="text-4xl gold-text serif mb-2">24/7</p><p class="text-[9px] tracking-widest uppercase opacity-40">Free Access</p></div>
-        <div><p class="text-4xl gold-text serif mb-2">∞</p><p class="text-[9px] tracking-widest uppercase opacity-40">Endless Sukoon</p></div>
+    <section id="stats-section" class="max-w-6xl mx-auto py-20 md:py-28 px-6 text-center reveal">
+        <p class="text-[10px] tracking-[0.5em] uppercase gold-text mb-4 font-bold">Our Impact</p>
+        <h2 class="serif italic text-4xl md:text-5xl mb-4">A small library, made with love</h2>
+        <p class="serif italic text-sm md:text-base opacity-60 max-w-xl mx-auto mb-14">Every story here is chosen by a reader, for readers, so the magic of Urdu storytelling stays one tap away.</p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+            <div class="impact-card"><div class="impact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M6 19h13v2H6"/></svg></div><p class="impact-num gold-text serif mb-3"><span class="count-up" data-target="7">7</span></p><p class="text-[9px] tracking-widest uppercase opacity-60">Novels</p></div>
+            <div class="impact-card"><div class="impact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></div><p class="impact-num gold-text serif mb-3"><span class="count-up" data-target="4">4</span></p><p class="text-[9px] tracking-widest uppercase opacity-60">Authors</p></div>
+            <div class="impact-card"><div class="impact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><p class="impact-num gold-text serif mb-3"><span class="count-up" data-target="5">5</span></p><p class="text-[9px] tracking-widest uppercase opacity-60">Genres</p></div>
+            <div class="impact-card"><div class="impact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 6 3.5 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></div><p class="impact-num gold-text serif mb-3"><span class="count-up" data-target="100">100</span>%</p><p class="text-[9px] tracking-widest uppercase opacity-60">Free to Read</p></div>
+        </div>
+        <p class="impact-promise text-[10px] tracking-[0.3em] uppercase opacity-60 mt-12"><span>Always free</span><span>No sign-up</span><span>Every novel handpicked</span></p>
     </section>
 
    
@@ -563,6 +614,42 @@
             reveals.forEach(r => { if (r.getBoundingClientRect().top < window.innerHeight - 100) r.classList.add("active"); });
         }
         window.addEventListener("scroll", handleScroll);
+
+        // Whole card opens the novel (cards without a link, like Coming Soon, stay as they are)
+        document.querySelectorAll('.novel-card').forEach(card => {
+            const link = card.querySelector('a.btn-elite');
+            if (!link) return;
+            card.classList.add('has-link');
+            card.addEventListener('click', e => {
+                if (e.target.closest('a, button')) return;
+                if (window.getSelection && String(window.getSelection())) return;
+                if (e.ctrlKey || e.metaKey || e.button === 1) window.open(link.href, '_blank', 'noopener');
+                else link.click();
+            });
+        });
+
+        // Our Impact numbers count up once when the section comes into view
+        (function () {
+            const nums = document.querySelectorAll('.count-up');
+            const section = document.getElementById('stats-section');
+            if (!nums.length || !section) return;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce || !('IntersectionObserver' in window)) return;
+            nums.forEach(n => n.textContent = '0');
+            const run = () => nums.forEach(n => {
+                const target = +n.dataset.target, dur = 1600, t0 = performance.now();
+                const step = now => {
+                    const p = Math.min((now - t0) / dur, 1);
+                    n.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+                    if (p < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+            });
+            const io = new IntersectionObserver(entries => {
+                if (entries.some(en => en.isIntersecting)) { io.disconnect(); setTimeout(run, 300); }
+            }, { threshold: 0.35 });
+            io.observe(section);
+        })();
         window.addEventListener("load", handleScroll);
 
         let currentCategory = 'all';
