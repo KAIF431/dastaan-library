@@ -212,7 +212,7 @@
 </head>
 <body class="antialiased">
 
-    <div class="announcement-bar">New Release: Parda aur Mijaaz Part 2 will come soon in library</div>
+    <div class="announcement-bar">✨ New: Tawaaf-e-Zanjeer — jald aa raha hai</div>
     
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-outline" id="cursorOutline"></div>
@@ -231,12 +231,14 @@
         </div>
     </nav>
 
-    <section class="max-w-6xl mx-auto py-32 px-6 text-center hero-animate">
+    <section class="max-w-6xl mx-auto pt-16 pb-12 md:pt-20 md:pb-14 px-6 text-center hero-animate">
         <span class="text-[10px] uppercase tracking-[0.8em] gold-text opacity-70 mb-4 block">Est. 2026 | Premium Urdu Library</span>
-        <h1 class="text-7xl md:text-9xl serif italic mb-8">Lafzon ki <span class="gold-text">Chashni</span></h1>
+        <h1 class="text-6xl md:text-8xl serif italic mb-6">Lafzon ki <span class="gold-text">Chashni</span></h1>
         <p class="max-w-2xl mx-auto opacity-50 font-light leading-relaxed text-sm md:text-base">
             Salar ki hidayat se Jihan ki maseehaai tak—ek aisi munfarid jagah jahan har dastaan aapki rooh ko naye raste dikhayegi.
         </p>
+        <input type="search" id="searchInput" placeholder="Search a story, find yourself..." aria-label="Search novels or authors"
+        class="w-full max-w-2xl mx-auto mt-10 block p-4 md:p-5 border-b-2 border-vintage-gold/20 bg-transparent text-xl md:text-2xl serif italic text-center outline-none focus:border-vintage-gold transition-all">
     </section>
 
     <!-- GRAND MASTERPIECE OF THE YEAR FEATURE SHOWCASE -->
@@ -313,9 +315,6 @@
     </div>
 
     <div id="novelGrid" class="max-w-4xl mx-auto text-center mb-20 px-6 reveal">
-        <input type="text" id="searchInput" placeholder="Search a story, find yourself..." 
-        class="w-full p-6 border-b-2 border-vintage-gold/20 bg-transparent text-2xl serif italic text-center outline-none focus:border-vintage-gold transition-all mb-10">
-        
         <div class="flex flex-wrap justify-center gap-4">
             <button onclick="filterCategory('all', this)" class="cat-btn active px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">📚 All Stories (7)</button>
             <button onclick="filterCategory('top', this)" class="cat-btn px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">🔥 Top Masterpieces</button>
@@ -571,12 +570,30 @@
             applyFilters();
         }
 
-        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        // Search sits under the hero; after typing (or Enter) bring the results into view
+        const searchBox = document.getElementById('searchInput');
+        let searchScrollTimer;
+        function showResults() {
+            const grid = document.getElementById('novelGrid');
+            if (grid.getBoundingClientRect().top > window.innerHeight * 0.6) scrollToGrid();
+        }
+        function scrollToGrid() {
+            // offsetTop ignores the reveal animation offset; leave room for the sticky menu
+            const grid = document.getElementById('novelGrid');
+            const navH = document.getElementById('mainNav').offsetHeight;
+            window.scrollTo({ top: grid.offsetTop - navH - 16, behavior: 'smooth' });
+        }
+        searchBox.addEventListener('input', () => {
+            applyFilters();
+            clearTimeout(searchScrollTimer);
+            if (searchBox.value.trim()) searchScrollTimer = setTimeout(showResults, 900);
+        });
+        searchBox.addEventListener('keydown', (e) => { if (e.key === 'Enter') { clearTimeout(searchScrollTimer); showResults(); } });
 
         function filterByAuthor(name) {
             document.getElementById('searchInput').value = name;
             applyFilters();
-            document.getElementById('novelGrid').scrollIntoView({ behavior: 'smooth' });
+            scrollToGrid();
         }
 
         // Initialize Continue Reading Banner
