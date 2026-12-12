@@ -10,6 +10,8 @@
     <style>
         :root {
             --deep-green: #032219;
+            --bg-dark: #0c0907;
+            --bg-brown: #1c140e;
             --vintage-gold: #c5a059;
             --soft-cream: #f4eee0;
         }
@@ -20,12 +22,7 @@
             height: 100vh;
             height: 100dvh;
             overflow: hidden;
-            background: radial-gradient(circle at center, #032219, #1a2a24);
-            animation: bgShift 18s ease infinite alternate;
-        }
-        @keyframes bgShift {
-            0% { background: radial-gradient(circle at center, #032219, #1a2a24); }
-            100% { background: radial-gradient(circle at center, #0f1f1a, #1a2a24); }
+            background: radial-gradient(circle at center, var(--bg-brown), var(--bg-dark) 75%);
         }
 
         canvas {
@@ -40,7 +37,10 @@
             position: fixed;
             width: 320px;
             height: 320px;
-            background: radial-gradient(circle, rgba(197,160,89,0.18), transparent);
+            border-radius: 50%;
+            background: radial-gradient(circle closest-side, rgba(197,160,89,0.16), rgba(197,160,89,0) 100%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
             pointer-events: none;
             transform: translate(-50%, -50%);
             z-index: 1;
@@ -52,7 +52,7 @@
             position: fixed;
             width: 100%;
             height: 100%;
-            background: rgba(3,34,25,0.6);
+            background: rgba(12,9,7,0.6);
             animation: reveal 2.2s forwards;
             z-index: 2;
         }
@@ -87,21 +87,25 @@
         }
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 92px;
+            font-size: clamp(3rem, 6.5vw, 92px);
+            white-space: nowrap;
             line-height: 1.05;
             margin-bottom: 20px;
-            color: white;
+            color: var(--soft-cream);
             opacity: 0;
             animation: fadeUp 2s forwards, glow 4s infinite alternate;
         }
         @keyframes glow {
-            from { text-shadow: 0 0 20px rgba(197,160,89,0.4); }
-            to { text-shadow: 0 0 40px rgba(197,160,89,0.7); }
+            from { text-shadow: 0 0 18px rgba(197,160,89,0.25); }
+            to { text-shadow: 0 0 32px rgba(197,160,89,0.45); }
+        }
+        .hero h1 .gold { color: var(--vintage-gold);
         }
 
         .tagline {
             font-style: italic;
             font-size: 21px;
+            color: rgba(244, 238, 224, 0.82);
             max-width: 680px;
             margin: 0 auto 50px;
             border-right: 2px solid var(--vintage-gold);
@@ -117,13 +121,15 @@
         @keyframes blink {
             50% { border-color: transparent; }
         }
+        .tagline.typed { animation: none; width: 100%; border-right-color: transparent; }
 
         .btn {
             margin-top: 30px;
             padding: 16px 42px;
-            border: 2px solid var(--vintage-gold);
+            border: 1px solid var(--vintage-gold);
             color: var(--vintage-gold);
             text-decoration: none;
+            outline: none;
             border-radius: 50px;
             display: inline-block;
             font-size: 14px;
@@ -135,9 +141,11 @@
         }
         .btn:hover {
             background: var(--vintage-gold);
-            color: var(--deep-green);
-            transform: scale(1.08);
+            color: var(--bg-dark);
+            transform: scale(1.05);
         }
+        .btn:focus { outline: none; }
+        .btn:focus-visible { outline: 1px solid rgba(197,160,89,0.6); outline-offset: 4px; }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(40px); }
@@ -152,7 +160,7 @@
             nav { padding: 20px 24px; }
             .logo { font-size: 24px; }
             .hero { width: 90%; }
-            .hero h1 { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+            .hero h1 { font-size: clamp(1.9rem, 9vw, 3.6rem); }
             .tagline {
                 font-size: 16px;
                 white-space: normal;
@@ -178,7 +186,7 @@
     </nav>
 
     <section class="hero">
-        <h1>Dastoor-e-Dastaan</h1>
+        <h1>Dastoor-e-<span class="gold">Dastaan</span></h1>
         <p class="tagline">
             Mohabbat, imaan aur tabdeeli ke raste, jo rooh ko badal de...
         </p>
@@ -193,9 +201,14 @@
         // Light Follow Effect
         const light = document.getElementById("light");
         document.addEventListener("mousemove", (e) => {
+            light.style.opacity = "1";
             light.style.left = e.clientX + "px";
             light.style.top = e.clientY + "px";
         });
+
+        // Tagline: hide the typing cursor once the text is fully typed
+        const tagline = document.querySelector(".tagline");
+        tagline.addEventListener("animationend", (e) => { if (e.animationName === "typing") tagline.classList.add("typed"); });
 
         // Page Transition (and undo the fade if the browser brings this page back with Back)
         window.addEventListener("pageshow", () => { document.body.style.opacity = "1"; });
