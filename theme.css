@@ -45,57 +45,8 @@ body[data-theme="cream"], html[data-theme="cream"] {
     --btn-text: #ffffff;
 }
 
-body[data-theme="midnight"], html[data-theme="midnight"] {
-    --bg-main: #070a12;
-    --bg-header: rgba(7, 10, 18, 0.92);
-    --bg-card: rgba(15, 22, 38, 0.75);
-    --bg-card-hover: rgba(23, 33, 56, 0.88);
-    --bg-drawer: #0e1524;
-    --accent-gold: #719bce;
-    --accent-glow: rgba(113, 155, 206, 0.25);
-    --text-primary: #eaf0f8;
-    --text-muted: #8393a8;
-    --border-color: rgba(113, 155, 206, 0.25);
-
-    --bg-primary: #070a12;
-    --bg-secondary: #0e1524;
-    --card-bg: rgba(15, 22, 38, 0.75);
-    --card-border: rgba(113, 155, 206, 0.25);
-    --nav-bg: rgba(7, 10, 18, 0.92);
-    --btn-bg: #719bce;
-    --btn-text: #070a12;
-}
-
-body[data-theme="emerald"], html[data-theme="emerald"] {
-    --bg-main: #06110d;
-    --bg-header: rgba(6, 17, 13, 0.92);
-    --bg-card: rgba(12, 31, 24, 0.75);
-    --bg-card-hover: rgba(19, 48, 37, 0.88);
-    --bg-drawer: #0b2118;
-    --accent-gold: #52b788;
-    --accent-glow: rgba(82, 183, 136, 0.25);
-    --text-primary: #e8f5f0;
-    --text-muted: #81a896;
-    --border-color: rgba(82, 183, 136, 0.25);
-
-    --bg-primary: #06110d;
-    --bg-secondary: #0b2118;
-    --card-bg: rgba(12, 31, 24, 0.75);
-    --card-border: rgba(82, 183, 136, 0.25);
-    --nav-bg: rgba(6, 17, 13, 0.92);
-    --btn-bg: #52b788;
-    --btn-text: #06110d;
-}
-
-/* Font Family Overrides */
+/* Reading font */
 html[data-font="literata"], body[data-font="literata"] { font-family: 'Literata', serif !important; }
-html[data-font="inter"], body[data-font="inter"] { font-family: 'Inter', sans-serif !important; }
-html[data-font="nastaliq"], body[data-font="nastaliq"] { font-family: 'Noto Nastaliq Urdu', serif !important; }
-
-/* Base Font Size Overrides */
-html[data-size="small"], body[data-size="small"] { font-size: 14px !important; }
-html[data-size="medium"], body[data-size="medium"] { font-size: 16px !important; }
-html[data-size="large"], body[data-size="large"] { font-size: 18px !important; }
 
 /* Global Smooth Transitions */
 html, body {
@@ -131,6 +82,17 @@ nav {
     background: var(--bg-card-hover) !important;
     border-color: var(--accent-gold) !important;
 }
+
+/* Settings panel: close button and page scroll lock */
+.settings-close {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--border-color);
+    color: var(--text-primary); font-size: 1.1rem; cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.settings-close:hover, .settings-close:focus-visible { border-color: var(--accent-gold); color: var(--accent-gold); outline: none; }
+html.settings-open, html.settings-open body { overflow: hidden !important; }
 
 /* Hide legacy theme toggles */
 #themeToggle, #dastaanThemeCapsule, #dastaanThemeBar, .theme-nav-wrapper {

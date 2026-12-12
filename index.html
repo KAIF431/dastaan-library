@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dastaan • Sukoon-e-Dil</title>
+    <script>try { if (localStorage.getItem("selectedTheme") === "cream") document.documentElement.classList.add("cream"); } catch (e) {}</script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
@@ -155,6 +156,19 @@
             to { opacity: 1; }
         }
 
+        /* Cream theme (chosen in the library's Settings) */
+        html.cream body { background: radial-gradient(circle at center, #fbf8f2, #efe6d8 75%); color: #2d241c; }
+        html.cream .overlay { background: rgba(248, 244, 238, 0.7); }
+        html.cream .logo { color: #96701c; }
+        html.cream .hero h1 { color: #2d241c; animation: fadeUp 2s forwards; text-shadow: none; }
+        html.cream .hero h1 .gold { color: #96701c; }
+        html.cream .tagline { color: rgba(45, 36, 28, 0.8); border-right-color: #96701c; }
+        html.cream .tagline.typed { border-right-color: transparent; }
+        html.cream .btn { color: #96701c; border-color: #96701c; }
+        html.cream .btn:hover { background: #96701c; color: #fff; }
+        html.cream .light { background: radial-gradient(circle closest-side, rgba(150,112,28,0.12), rgba(150,112,28,0) 100%); mix-blend-mode: normal; }
+        html.cream footer { color: rgba(150, 112, 28, 0.75) !important; }
+
         /* Mobile: splash fits the screen */
         @media (max-width: 768px) {
             nav { padding: 20px 24px; }
@@ -227,6 +241,7 @@
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
+        const particleColor = document.documentElement.classList.contains("cream") ? "rgba(150, 112, 28, 0.35)" : "rgba(197, 160, 89, 0.25)";
         let particles = [];
         for (let i = 0; i < 90; i++) {
             particles.push({
@@ -245,7 +260,7 @@
                     p.y = 0;
                     p.x = Math.random() * canvas.width;
                 }
-                ctx.fillStyle = "rgba(197, 160, 89, 0.25)";
+                ctx.fillStyle = particleColor;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                 ctx.fill();

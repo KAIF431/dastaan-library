@@ -1,71 +1,56 @@
-// Dastaan x Parda Aur Mijaaz Settings & Theme Engine
+// Dastaan Settings & Theme Engine
+// Two themes only: Dark Gold (default) and Cream Sepia.
+// Font and text-size choices live on the novel reading pages, not here.
 
 (function () {
     const THEME_KEY = 'selectedTheme';
-    const FONT_KEY = 'selectedFont';
-    const SIZE_KEY = 'selectedSize';
+    const THEMES = ['dark', 'cream'];
 
-    function getSaved(key, fallback) {
-        return localStorage.getItem(key) || localStorage.getItem('parda_' + key.replace('selected', '').toLowerCase()) || fallback;
+    function getTheme() {
+        const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem('parda_theme') || 'dark';
+        // Old choices (Midnight, Emerald) fall back to Dark Gold
+        return THEMES.includes(saved) ? saved : 'dark';
     }
 
     function applySettings() {
-        const theme = getSaved(THEME_KEY, 'dark');
-        const font = getSaved(FONT_KEY, 'literata');
-        const size = getSaved(SIZE_KEY, 'medium');
-
+        const theme = getTheme();
         document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.setAttribute('data-font', font);
-        document.documentElement.setAttribute('data-size', size);
-
+        // Fixed reading font (Literata); old font/size choices no longer apply
+        document.documentElement.setAttribute('data-font', 'literata');
+        document.documentElement.removeAttribute('data-size');
         if (document.body) {
             document.body.setAttribute('data-theme', theme);
-            document.body.setAttribute('data-font', font);
-            document.body.setAttribute('data-size', size);
+            document.body.setAttribute('data-font', 'literata');
+            document.body.removeAttribute('data-size');
         }
-
-        updateUIButtons(theme, font, size);
+        document.querySelectorAll('[data-set-theme]').forEach(btn => {
+            const on = btn.getAttribute('data-set-theme') === theme;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
     }
 
     window.setTheme = function (themeId) {
+        if (!THEMES.includes(themeId)) themeId = 'dark';
         localStorage.setItem(THEME_KEY, themeId);
         applySettings();
     };
 
-    window.setFont = function (fontId) {
-        localStorage.setItem(FONT_KEY, fontId);
-        applySettings();
-    };
-
-    window.setSize = function (sizeId) {
-        localStorage.setItem(SIZE_KEY, sizeId);
-        applySettings();
-    };
-
-    function updateUIButtons(theme, font, size) {
-        document.querySelectorAll('[data-set-theme]').forEach(btn => {
-            if (btn.getAttribute('data-set-theme') === theme) btn.classList.add('active');
-            else btn.classList.remove('active');
-        });
-        document.querySelectorAll('[data-set-font]').forEach(btn => {
-            if (btn.getAttribute('data-set-font') === font) btn.classList.add('active');
-            else btn.classList.remove('active');
-        });
-        document.querySelectorAll('[data-set-size]').forEach(btn => {
-            if (btn.getAttribute('data-set-size') === size) btn.classList.add('active');
-            else btn.classList.remove('active');
-        });
-    }
-
-    // Apply settings immediately on script evaluation
     applySettings();
+
+    let lastFocus = null;
 
     window.openSettingsModal = function (e) {
         if (e && e.preventDefault) e.preventDefault();
         const panel = document.getElementById('pardaSettingsPanel');
         const overlay = document.getElementById('pardaSettingsOverlay');
-        if (panel) panel.classList.add('active');
+        if (!panel) return;
+        lastFocus = document.activeElement;
+        panel.classList.add('active');
         if (overlay) overlay.classList.add('active');
+        document.documentElement.classList.add('settings-open');
+        const closeBtn = panel.querySelector('.settings-close');
+        if (closeBtn) setTimeout(() => closeBtn.focus(), 50);
     };
 
     window.closeSettingsModal = function () {
@@ -73,63 +58,52 @@
         const overlay = document.getElementById('pardaSettingsOverlay');
         if (panel) panel.classList.remove('active');
         if (overlay) overlay.classList.remove('active');
+        document.documentElement.classList.remove('settings-open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
+
+    document.addEventListener('keydown', (e) => {
+        const panel = document.getElementById('pardaSettingsPanel');
+        if (e.key === 'Escape' && panel && panel.classList.contains('active')) window.closeSettingsModal();
+    });
 
     function mountPardaSettingsSystem() {
         if (document.getElementById('pardaSettingsPanel')) return;
 
-        // Overlay
         const overlay = document.createElement('div');
         overlay.id = 'pardaSettingsOverlay';
         overlay.onclick = window.closeSettingsModal;
 
-        // Panel Modal
         const panel = document.createElement('div');
         panel.id = 'pardaSettingsPanel';
+        panel.setAttribute('role', 'dialog');
+        panel.setAttribute('aria-modal', 'true');
+        panel.setAttribute('aria-labelledby', 'settingsTitle');
 
-        const currentTheme = getSaved(THEME_KEY, 'dark');
-        const currentFont = getSaved(FONT_KEY, 'literata');
-        const currentSize = getSaved(SIZE_KEY, 'medium');
+        const current = getTheme();
 
         panel.innerHTML = `
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 14px; margin-bottom: 20px;">
-                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--accent-gold); margin: 0; font-style: italic;">Reading & Theme Settings</h3>
-                <button onclick="window.closeSettingsModal()" style="background: none; border: none; color: var(--text-primary); font-size: 1.2rem; cursor: pointer; opacity: 0.7;">✕</button>
+                <h3 id="settingsTitle" style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--accent-gold); margin: 0; font-style: italic;">Theme</h3>
+                <button type="button" class="settings-close" onclick="window.closeSettingsModal()" aria-label="Close settings">✕</button>
             </div>
 
-            <div class="settings-group-title">Theme Palette</div>
-            <div class="settings-grid-options">
-                <button type="button" class="settings-opt-btn ${currentTheme === 'dark' ? 'active' : ''}" data-set-theme="dark" onclick="window.setTheme('dark')">🌙 Dark Gold</button>
-                <button type="button" class="settings-opt-btn ${currentTheme === 'cream' ? 'active' : ''}" data-set-theme="cream" onclick="window.setTheme('cream')">📜 Cream Sepia</button>
-                <button type="button" class="settings-opt-btn ${currentTheme === 'midnight' ? 'active' : ''}" data-set-theme="midnight" onclick="window.setTheme('midnight')">🌌 Midnight Sapphire</button>
-                <button type="button" class="settings-opt-btn ${currentTheme === 'emerald' ? 'active' : ''}" data-set-theme="emerald" onclick="window.setTheme('emerald')">🍃 Emerald Mint</button>
-            </div>
-
-            <div class="settings-group-title">Typography / Font</div>
-            <div class="settings-grid-options" style="grid-template-columns: repeat(3, 1fr);">
-                <button type="button" class="settings-opt-btn ${currentFont === 'literata' ? 'active' : ''}" data-set-font="literata" onclick="window.setFont('literata')">Literata</button>
-                <button type="button" class="settings-opt-btn ${currentFont === 'inter' ? 'active' : ''}" data-set-font="inter" onclick="window.setFont('inter')">Inter</button>
-                <button type="button" class="settings-opt-btn ${currentFont === 'nastaliq' ? 'active' : ''}" data-set-font="nastaliq" onclick="window.setFont('nastaliq')">Urdu</button>
-            </div>
-
-            <div class="settings-group-title">Text Size</div>
-            <div class="settings-grid-options" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 0;">
-                <button type="button" class="settings-opt-btn ${currentSize === 'small' ? 'active' : ''}" data-set-size="small" onclick="window.setSize('small')">Small</button>
-                <button type="button" class="settings-opt-btn ${currentSize === 'medium' ? 'active' : ''}" data-set-size="medium" onclick="window.setSize('medium')">Medium</button>
-                <button type="button" class="settings-opt-btn ${currentSize === 'large' ? 'active' : ''}" data-set-size="large" onclick="window.setSize('large')">Large</button>
+            <div class="settings-grid-options" style="margin-bottom: 0;">
+                <button type="button" class="settings-opt-btn ${current === 'dark' ? 'active' : ''}" data-set-theme="dark" aria-pressed="${current === 'dark'}" onclick="window.setTheme('dark')">🌙 Dark Gold</button>
+                <button type="button" class="settings-opt-btn ${current === 'cream' ? 'active' : ''}" data-set-theme="cream" aria-pressed="${current === 'cream'}" onclick="window.setTheme('cream')">📜 Cream Sepia</button>
             </div>
         `;
 
         document.body.appendChild(overlay);
         document.body.appendChild(panel);
 
-        // Auto-inject Settings button after Our Impact in header nav
+        // Add a Settings link to the header menu if the page doesn't have one
         const navLinks = document.getElementById('navLinks');
         if (navLinks && !document.getElementById('pardaHeaderSettingsBtn')) {
             const settingsBtn = document.createElement('a');
             settingsBtn.id = 'pardaHeaderSettingsBtn';
             settingsBtn.href = '#';
-            settingsBtn.className = 'hover:gold-text hover:opacity-100 transition cursor-pointer';
+            settingsBtn.className = 'hover:text-gold hover:opacity-100 transition cursor-pointer';
             settingsBtn.innerHTML = '⚙️ Settings';
             settingsBtn.onclick = window.openSettingsModal;
             navLinks.appendChild(settingsBtn);

@@ -207,6 +207,27 @@
             #themeToggle { left: 20px; bottom: 20px; width: 45px; height: 45px; }
             #backToTop { right: 20px; bottom: 20px; width: 45px; height: 45px; }
         }
+        /* ---------- Cream theme: light versions of the dark-only pieces ---------- */
+        html[data-theme="cream"] .showcase-box {
+            background: linear-gradient(to right, #efe6d8, #f8f4ee, #efe6d8) !important;
+            box-shadow: 0 20px 60px rgba(150, 112, 28, 0.15) !important;
+            border-color: rgba(150, 112, 28, 0.3) !important;
+        }
+        html[data-theme="cream"] .showcase-box .bg-white\/5 { background: rgba(150, 112, 28, 0.08) !important; }
+        html[data-theme="cream"] .quote-band { background: #efe6d8 !important; }
+        html[data-theme="cream"] .quote-band > .absolute { opacity: 0.05 !important; }
+        html[data-theme="cream"] footer { background: #efe6d8 !important; }
+        html[data-theme="cream"] .border-white\/5,
+        html[data-theme="cream"] .border-white\/10 { border-color: rgba(150, 112, 28, 0.22) !important; }
+        html[data-theme="cream"] .opacity-30 { opacity: 0.6 !important; }
+        html[data-theme="cream"] .opacity-40 { opacity: 0.65 !important; }
+        html[data-theme="cream"] .opacity-50 { opacity: 0.72 !important; }
+        html[data-theme="cream"] .btn-elite { color: var(--accent-gold); border-color: var(--accent-gold); }
+        html[data-theme="cream"] .btn-elite::before { background: var(--accent-gold); }
+        html[data-theme="cream"] .btn-elite:hover { color: #fff; }
+        html[data-theme="cream"] .coming-soon { opacity: 0.8 !important; }
+        html[data-theme="cream"] #backToTop { background: var(--accent-gold); color: #fff; }
+        html[data-theme="cream"] ::-webkit-scrollbar-thumb { background: var(--accent-gold); }
     </style>
     <link rel="stylesheet" href="theme.css">
 </head>
@@ -221,7 +242,10 @@
     <nav class="py-5 px-10 flex justify-between items-center" id="mainNav">
         <div class="text-3xl serif italic gold-text tracking-tighter">Dastaan</div>
         
-        <button type="button" class="md:hidden text-2xl gold-text cursor-pointer bg-transparent border-0" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="md:hidden flex items-center gap-5">
+            <button type="button" class="text-xl gold-text cursor-pointer bg-transparent border-0" id="mobileSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">⚙️</button>
+            <button type="button" class="text-2xl gold-text cursor-pointer bg-transparent border-0" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+        </div>
 
         <div class="hidden md:flex space-x-12 text-[10px] tracking-[0.4em] uppercase opacity-60" id="navLinks">
             <a href="#novelGrid" class="hover:text-gold hover:opacity-100 transition">Library</a>
@@ -243,7 +267,7 @@
 
     <!-- GRAND MASTERPIECE OF THE YEAR FEATURE SHOWCASE -->
     <section class="max-w-7xl mx-auto px-6 mb-32 reveal">
-        <div class="relative rounded-3xl p-8 md:p-16 border border-gold/30 bg-gradient-to-r from-black/40 via-white/[0.03] to-black/40 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-hidden group">
+        <div class="showcase-box relative rounded-3xl p-8 md:p-16 border border-gold/30 bg-gradient-to-r from-black/40 via-white/[0.03] to-black/40 backdrop-blur-2xl shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-hidden group">
             
             <!-- Background Ornate Glow -->
             <div class="absolute -top-24 -left-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -334,7 +358,7 @@
                     <h3 class="text-3xl serif italic gold-text">Tawaaf-e-Zanjeer</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Mohammad</p>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">Jab maazi ki zanjeerein dobara tawaaf karti hain, to mohabbat bhi ek raaz ban jaati hai.</p>
-                    <span class="btn-elite" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
+                    <span class="btn-elite coming-soon" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
                 </div>
             </div>
 
@@ -406,7 +430,7 @@
         </div>
     </section>
 
-    <section class="relative py-48 flex items-center justify-center overflow-hidden border-y border-white/5 bg-black/20">
+    <section class="quote-band relative py-48 flex items-center justify-center overflow-hidden border-y border-white/5 bg-black/20">
         <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&q=60&auto=format&fit=crop')] bg-fixed bg-cover bg-center"></div>
         <div class="relative z-10 text-center px-6">
             <div class="h-48 flex flex-col justify-center items-center">
