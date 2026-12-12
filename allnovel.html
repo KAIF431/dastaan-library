@@ -4,7 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dastaan | Sukoon-e-Dil | Elite Library</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'gold': '#c5a059',
+                        'vintage-gold': '#c5a059',
+                        'deep-green': '#032219',
+                        'soft-cream': '#f4eee0'
+                    }
+                }
+            }
+        };
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -156,6 +171,18 @@
         }
         #themeToggle:hover { transform: scale(1.1); }
         
+        /* Mobile menu: solid panel in the selected theme, links stacked straight */
+        #navLinks.bg-deep-green { background: var(--bg-drawer, var(--deep-green)) !important; border-bottom: 1px solid var(--border-color); z-index: 200; }
+        #navLinks.flex-col { opacity: 1 !important; }
+        #navLinks.flex-col > * { margin-left: 0 !important; padding: 6px 0; opacity: 0.8; }
+
+        /* Custom cursor: hidden until the mouse moves, and never on touch screens */
+        .cursor-dot, .cursor-outline { opacity: 0; }
+        body.cursor-ready .cursor-dot, body.cursor-ready .cursor-outline { opacity: 1; }
+        @media (hover: none) { .cursor-dot, .cursor-outline { display: none; } body { cursor: auto; } }
+
+        .urdu-line { font-family: 'Noto Nastaliq Urdu', serif !important; font-size: 15px; line-height: 2.2; }
+
         .newsletter-input {
             background: transparent;
             border: none;
@@ -191,13 +218,13 @@
     <nav class="py-5 px-10 flex justify-between items-center" id="mainNav">
         <div class="text-3xl serif italic gold-text tracking-tighter">Dastaan</div>
         
-        <div class="md:hidden text-2xl gold-text cursor-pointer" id="mobileMenuBtn">☰</div>
+        <button type="button" class="md:hidden text-2xl gold-text cursor-pointer bg-transparent border-0" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
 
         <div class="hidden md:flex space-x-12 text-[10px] tracking-[0.4em] uppercase opacity-60" id="navLinks">
-            <a href="#novelGrid" class="hover:gold-text hover:opacity-100 transition">Library</a>
-            <a href="#authors-section" class="hover:gold-text hover:opacity-100 transition">Authors</a>
-            <a href="#stats-section" class="hover:gold-text hover:opacity-100 transition">Our Impact</a>
-            <a href="#" id="pardaHeaderSettingsBtn" onclick="window.openSettingsModal(event)" class="hover:gold-text hover:opacity-100 transition cursor-pointer">⚙️ Settings</a>
+            <a href="#novelGrid" class="hover:text-gold hover:opacity-100 transition">Library</a>
+            <a href="#authors-section" class="hover:text-gold hover:opacity-100 transition">Authors</a>
+            <a href="#stats-section" class="hover:text-gold hover:opacity-100 transition">Our Impact</a>
+            <a href="#" id="pardaHeaderSettingsBtn" onclick="window.openSettingsModal(event)" class="hover:text-gold hover:opacity-100 transition cursor-pointer">⚙️ Settings</a>
         </div>
     </nav>
 
@@ -246,7 +273,7 @@
 
                     <!-- STATS BADGES -->
                     <div class="flex flex-wrap gap-4 justify-center lg:justify-start text-xs pt-2">
-                        <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full font-bold">⭐ 5.0 Rating</span>
+                        <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full font-bold">⭐ 4.8 Rating</span>
                         <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full font-bold">📚 12 Complete Chapters</span>
                         <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-full font-bold">🕊️ Spiritual & Social Drama</span>
                     </div>
@@ -254,7 +281,7 @@
                     <!-- ACTION BUTTONS -->
                     <div class="pt-6 flex flex-wrap gap-4 justify-center lg:justify-start">
                         <a href="https://kaif431.github.io/parda-aur-mijaaz" class="px-10 py-4 bg-gold text-black text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:bg-white hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(197,160,89,0.4)]">📖 Read Masterpiece</a>
-                        <a href="https://kaif431.github.io/parda-aur-mijaaz" class="px-10 py-4 border border-gold text-gold text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:bg-gold hover:text-black hover:scale-105 transition-all duration-300">📚 Explore 12 Chapters</a>
+                        <a href="https://kaif431.github.io/parda-aur-mijaaz/#chapters-gateway" class="px-10 py-4 border border-gold text-gold text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:bg-gold hover:text-black hover:scale-105 transition-all duration-300">📚 Explore 12 Chapters</a>
                     </div>
 
                 </div>
@@ -287,7 +314,7 @@
         class="w-full p-6 border-b-2 border-vintage-gold/20 bg-transparent text-2xl serif italic text-center outline-none focus:border-vintage-gold transition-all mb-10">
         
         <div class="flex flex-wrap justify-center gap-4">
-            <button onclick="filterCategory('all', this)" class="cat-btn active px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">📚 All Stories (6)</button>
+            <button onclick="filterCategory('all', this)" class="cat-btn active px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">📚 All Stories (7)</button>
             <button onclick="filterCategory('top', this)" class="cat-btn px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">🔥 Top Masterpieces</button>
             <button onclick="filterCategory('classic', this)" class="cat-btn px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">📜 Classic Sagas</button>
         </div>
@@ -295,10 +322,24 @@
 
     <section class="max-w-7xl mx-auto px-6 pb-32">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12" id="mainGrid">
+            <!-- TAWAAF-E-ZANJEER: link abhi tayyar nahi.
+                 Link aane par neeche wala <span ...>Coming Soon</span> hata kar yeh likh dena:
+                 <a href="NOVEL-KI-LINK" class="btn-elite">Read Now</a> -->
             <div class="novel-card reveal rounded-xl" data-category="top">
-                <img src="peere_kamil.jpg" alt="PK">
+                <img src="tawaaf_e_zanjeer.jpg" alt="Tawaaf-e-Zanjeer cover" loading="lazy">
                 <div class="p-10 text-center">
-                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">5.0</span></div>
+                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text tracking-widest uppercase font-bold">✨ New Release</span></div>
+                    <h3 class="text-3xl serif italic gold-text">Tawaaf-e-Zanjeer</h3>
+                    <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Mohammad</p>
+                    <div dir="rtl" lang="ur" class="urdu-line opacity-70 mb-8">جب ماضی کی زنجیریں دوبارہ طواف کرتی ہیں، تو محبت بھی ایک راز بن جاتی ہے</div>
+                    <span class="btn-elite" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
+                </div>
+            </div>
+
+            <div class="novel-card reveal rounded-xl" data-category="top">
+                <img src="peere_kamil.jpg" alt="Peer-e-Kamil cover" loading="lazy">
+                <div class="p-10 text-center">
+                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.9</span></div>
                     <h3 class="text-3xl serif italic gold-text">Peer-e-Kamil</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-8">Umera Ahmed</p>
                     <a href="https://kaif431.github.io/Peer--e--Kamil/" class="btn-elite">Read Now</a>
@@ -306,9 +347,9 @@
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="top">
-                <img src="parda_aur_mijaaz.jpg" alt="Parda aur Mijaaz">
+                <img src="parda_aur_mijaaz.jpg" alt="Parda aur Mijaaz cover" loading="lazy">
                 <div class="p-10 text-center">
-                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">5.0</span></div>
+                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.8</span></div>
                     <h3 class="text-3xl serif italic gold-text">Parda aur Mijaaz</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-8">Mohammad</p>
                     <a href="https://kaif431.github.io/parda-aur-mijaaz" class="btn-elite">Read Now</a>
@@ -316,9 +357,9 @@
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="aabe-hayat.jpg" alt="AH">
+                <img src="aabe-hayat.jpg" alt="Aab-e-Hayat cover" loading="lazy">
                 <div class="p-10 text-center">
-                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">5.0</span></div>
+                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.7</span></div>
                     <h3 class="text-3xl serif italic gold-text">Aab-e-Hayat</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-8">Umera Ahmed</p>
                     <a href="https://kaif431.github.io/Aab--e--Hayat/" class="btn-elite">Read Now</a>
@@ -326,9 +367,9 @@
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="ishq_aatish.jpg" alt="Ishq-e-Aatish">
+                <img src="ishq_aatish.jpg" alt="Ishq-e-Aatish cover" loading="lazy">
                 <div class="p-10 text-center">
-                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">5.0</span></div>
+                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★☆</span><span class="text-[11px] opacity-40 font-bold">4.4</span></div>
                     <h3 class="text-3xl serif italic gold-text">Ishq-e-Aatish</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-8">Sadiya Rajpoot</p>
                     <a href="https://kaif431.github.io/Ishq-e-Aatish/" class="btn-elite">Read Now</a>
@@ -336,9 +377,9 @@
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="namal.jpg" alt="Namal">
+                <img src="namal.jpg" alt="Namal cover" loading="lazy">
                 <div class="p-10 text-center">
-                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">5.0</span></div>
+                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.6</span></div>
                     <h3 class="text-3xl serif italic gold-text">Namal</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-8">Nemrah Ahmed</p>
                     <a href="https://kaif431.github.io/Namal/" class="btn-elite">Read Now</a>
@@ -346,9 +387,9 @@
             </div>
 
             <div class="novel-card reveal rounded-xl" data-category="classic">
-                <img src="amarbail.jpg" alt="AB">
+                <img src="amarbail.jpg" alt="Amar Bail cover" loading="lazy">
                 <div class="p-10 text-center">
-                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.8</span></div>
+                    <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★☆</span><span class="text-[11px] opacity-40 font-bold">4.3</span></div>
                     <h3 class="text-3xl serif italic gold-text">Amar Bail</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-8">Umera Ahmed</p>
                     <a href="https://kaif431.github.io/Amarbail/" class="btn-elite">Read Now</a>
@@ -358,7 +399,7 @@
     </section>
 
     <section class="relative py-48 flex items-center justify-center overflow-hidden border-y border-white/5 bg-black/20">
-        <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f')] bg-fixed bg-cover bg-center"></div>
+        <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&q=60&auto=format&fit=crop')] bg-fixed bg-cover bg-center"></div>
         <div class="relative z-10 text-center px-6">
             <div class="h-48 flex flex-col justify-center items-center">
                 <p id="quoteText" class="serif text-4xl md:text-6xl italic gold-text mb-6 transition-all duration-1000 opacity-100">"Kitabein bolti hain, bas sunne wala chahiye."</p>
@@ -381,7 +422,7 @@
             </div>
             <h3 class="text-xl serif italic gold-text mb-3">Mohammad</h3>
             <p class="text-[8px] tracking-[0.3em] uppercase opacity-40 mb-4 font-bold">Spiritual & Haya Realism</p>
-            <p class="text-[11px] leading-relaxed opacity-50 italic px-2">Author of Parda aur Mijaaz. Master of exploring inner modesty, human temperament, and spiritual self-reformation.</p>
+            <p class="text-[11px] leading-relaxed opacity-50 italic px-2">Author of Parda aur Mijaaz and the upcoming Tawaaf-e-Zanjeer. Master of exploring inner modesty, human temperament, and spiritual self-reformation.</p>
         </div>
 
         <div class="text-center group cursor-pointer p-6 rounded-2xl hover:bg-white/[0.02] transition-all duration-500" onclick="filterByAuthor('Umera Ahmed')">
@@ -406,7 +447,7 @@
 </section>
 
     <section id="stats-section" class="max-w-6xl mx-auto py-24 px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center reveal">
-        <div><p class="text-4xl gold-text serif mb-2">6</p><p class="text-[9px] tracking-widest uppercase opacity-40">Masterpieces</p></div>
+        <div><p class="text-4xl gold-text serif mb-2">7</p><p class="text-[9px] tracking-widest uppercase opacity-40">Masterpieces</p></div>
         <div><p class="text-4xl gold-text serif mb-2">35k</p><p class="text-[9px] tracking-widest uppercase opacity-40">Active Readers</p></div>
         <div><p class="text-4xl gold-text serif mb-2">24/7</p><p class="text-[9px] tracking-widest uppercase opacity-40">Free Access</p></div>
         <div><p class="text-4xl gold-text serif mb-2">∞</p><p class="text-[9px] tracking-widest uppercase opacity-40">Endless Sukoon</p></div>
@@ -422,18 +463,18 @@
             <div>
                 <h4 class="text-[10px] tracking-[0.4em] uppercase mb-8 gold-text">Quick Navigation</h4>
                 <ul class="text-[10px] space-y-4 opacity-50 uppercase tracking-widest">
-                    <li><a href="index.html" class="hover:gold-text transition">Home</a></li>
-                    <li><a href="#novelGrid" class="hover:gold-text transition">Library</a></li>
-                    <li><a href="#authors-section" class="hover:gold-text transition">Authors</a></li>
+                    <li><a href="index.html" class="hover:text-gold transition">Home</a></li>
+                    <li><a href="#novelGrid" class="hover:text-gold transition">Library</a></li>
+                    <li><a href="#authors-section" class="hover:text-gold transition">Authors</a></li>
                 </ul>
             </div>
-          <div> <h4 class="text-[10px] tracking-[0.4em] uppercase mb-8 gold-text">Connect</h4> <div class="flex space-x-6 opacity-50"> <a href="https://www.instagram.com/tehzeeb_e_sukhan_431?igsi=OGNsc2o0dXU3cWlr" target="_blank" rel="noopener noreferrer" class="text-xs hover:gold-text cursor-pointer transition"> Instagram </a> <a href="https://x.com/mohd_kaif_431" target="_blank" rel="noopener noreferrer" class="text-xs hover:gold-text cursor-pointer transition"> Twitter </a> </div> </div>
+          <div> <h4 class="text-[10px] tracking-[0.4em] uppercase mb-8 gold-text">Connect</h4> <div class="flex space-x-6 opacity-50"> <a href="https://www.instagram.com/tehzeeb_e_sukhan_431?igsi=OGNsc2o0dXU3cWlr" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-gold cursor-pointer transition"> Instagram </a> <a href="https://x.com/mohd_kaif_431" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-gold cursor-pointer transition"> Twitter </a> </div> </div>
         </div>
         <div class="mt-20 pt-10 border-t border-white/5 text-center text-[10px] tracking-[0.5em] opacity-30 uppercase">&copy; 2026 Dastaan Sukoon-e-Dil.</div>
     </footer>
 
     <button id="themeToggle" title="Toggle Mode"></button>
-    <div id="backToTop">↑</div>
+    <button type="button" id="backToTop" aria-label="Back to top" style="border:none;">↑</button>
 
     <script>
         const themeToggle = document.getElementById('themeToggle');
@@ -451,6 +492,7 @@
         const dot = document.getElementById("cursorDot");
         const outline = document.getElementById("cursorOutline");
         window.addEventListener("mousemove", (e) => {
+            document.body.classList.add("cursor-ready");
             dot.style.left = e.clientX + "px"; dot.style.top = e.clientY + "px";
             outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: "forwards" });
         });
@@ -546,7 +588,8 @@
 
         const menuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
-        menuBtn.addEventListener('click', () => { navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-deep-green'); navLinks.classList.toggle('p-6'); navLinks.classList.toggle('items-center'); navLinks.classList.toggle('space-y-6'); });
+        menuBtn.addEventListener('click', () => { navLinks.classList.toggle('hidden'); navLinks.classList.toggle('flex'); navLinks.classList.toggle('flex-col'); navLinks.classList.toggle('absolute'); navLinks.classList.toggle('top-full'); navLinks.classList.toggle('left-0'); navLinks.classList.toggle('w-full'); navLinks.classList.toggle('bg-deep-green'); navLinks.classList.toggle('p-6'); navLinks.classList.toggle('items-center'); navLinks.classList.toggle('space-y-6'); menuBtn.setAttribute('aria-expanded', navLinks.classList.contains('hidden') ? 'false' : 'true'); });
+        navLinks.addEventListener('click', (e) => { if (e.target.closest('a') && menuBtn.getAttribute('aria-expanded') === 'true') menuBtn.click(); });
     </script>
     <script src="theme.js"></script>
 </body>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dastaan • Sukoon-e-Dil</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     <style>
@@ -17,8 +18,8 @@
             font-family: 'Merriweather', serif;
             color: var(--soft-cream);
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
-            cursor: none;
             background: radial-gradient(circle at center, #032219, #1a2a24);
             animation: bgShift 18s ease infinite alternate;
         }
@@ -145,6 +146,26 @@
         @keyframes fadeIn {
             to { opacity: 1; }
         }
+
+        /* Mobile: splash fits the screen */
+        @media (max-width: 768px) {
+            nav { padding: 20px 24px; }
+            .logo { font-size: 24px; }
+            .hero { width: 90%; }
+            .hero h1 { font-size: clamp(2.4rem, 11vw, 3.6rem); }
+            .tagline {
+                font-size: 16px;
+                white-space: normal;
+                width: auto;
+                border-right: none;
+                opacity: 0;
+                animation: fadeUp 2s forwards;
+                animation-delay: 1.2s;
+                margin-bottom: 20px;
+            }
+            .btn { padding: 14px 32px; font-size: 13px; }
+            .light { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -176,7 +197,8 @@
             light.style.top = e.clientY + "px";
         });
 
-        // Page Transition
+        // Page Transition (and undo the fade if the browser brings this page back with Back)
+        window.addEventListener("pageshow", () => { document.body.style.opacity = "1"; });
         function goNext(e) {
             e.preventDefault();
             document.body.style.transition = "opacity 0.9s ease";
