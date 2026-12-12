@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>try { var t = localStorage.getItem('selectedTheme'); document.documentElement.setAttribute('data-theme', t === 'cream' ? 'cream' : 'dark'); } catch (e) {}</script>
+    <script>try { var t = localStorage.getItem('selectedTheme'); document.documentElement.setAttribute('data-theme', t === 'cream' ? 'cream' : 'dark'); if (sessionStorage.getItem('dastaanFade')) { sessionStorage.removeItem('dastaanFade'); document.documentElement.classList.add('page-in'); } } catch (e) {}</script>
+    <style>
+        /* Smooth page-to-page fade (Chrome/Edge/Safari); same dark/cream base colour on both pages, so no white flash */
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+        html { background: #0c0907; }
+        html.page-in body { animation: dastaanPageIn 0.6s ease both; }
+        @keyframes dastaanPageIn { from { opacity: 0; } to { opacity: 1; } }
+        html[data-theme="cream"] { background: #f8f4ee; }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dastaan | Sukoon-e-Dil | Elite Library</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
@@ -622,6 +631,16 @@
                 }
             }
         });
+        // Older browsers: fade out before going back to the entry page (newer ones use @view-transition)
+        document.querySelectorAll('a[href="index.html"]').forEach(a => a.addEventListener('click', (e) => {
+            if ('onpagereveal' in window) return;
+            e.preventDefault();
+            try { sessionStorage.setItem('dastaanFade', '1'); } catch (err) {}
+            document.body.style.transition = 'opacity 0.5s ease';
+            document.body.style.opacity = '0';
+            setTimeout(() => { window.location.href = 'index.html'; }, 500);
+        }));
+        window.addEventListener('pageshow', () => { document.body.style.opacity = ''; });
         document.getElementById('backToTop').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
         const menuBtn = document.getElementById('mobileMenuBtn');

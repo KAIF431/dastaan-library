@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dastaan • Sukoon-e-Dil</title>
-    <script>try { if (localStorage.getItem("selectedTheme") === "cream") document.documentElement.classList.add("cream"); } catch (e) {}</script>
+    <script>try { if (localStorage.getItem("selectedTheme") === "cream") document.documentElement.classList.add("cream"); if (sessionStorage.getItem("dastaanFade")) { sessionStorage.removeItem("dastaanFade"); document.documentElement.classList.add("page-in"); } } catch (e) {}</script>
+    <style>
+        /* Smooth page-to-page fade (Chrome/Edge/Safari); same dark/cream base colour on both pages, so no white flash */
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+        html { background: #0c0907; }
+        html.page-in body { animation: dastaanPageIn 0.6s ease both; }
+        @keyframes dastaanPageIn { from { opacity: 0; } to { opacity: 1; } }
+        html.cream { background: #efe6d8; }
+    </style>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
@@ -227,12 +236,13 @@
         // Page Transition (and undo the fade if the browser brings this page back with Back)
         window.addEventListener("pageshow", () => { document.body.style.opacity = "1"; });
         function goNext(e) {
+            // Browsers with cross-page view transitions fade by themselves (see @view-transition above)
+            if ("onpagereveal" in window) return;
             e.preventDefault();
-            document.body.style.transition = "opacity 0.9s ease";
+            try { sessionStorage.setItem("dastaanFade", "1"); } catch (err) {}
+            document.body.style.transition = "opacity 0.5s ease";
             document.body.style.opacity = "0";
-            setTimeout(() => {
-                window.location.href = "allnovel.html";
-            }, 900);
+            setTimeout(() => { window.location.href = "allnovel.html"; }, 500);
         }
 
         // Particles Background (kept cinematic feel)
