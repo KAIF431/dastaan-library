@@ -443,7 +443,7 @@
     <section class="quote-band relative py-48 flex items-center justify-center overflow-hidden border-y border-white/5 bg-black/20">
         <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&q=60&auto=format&fit=crop')] bg-fixed bg-cover bg-center"></div>
         <div class="relative z-10 text-center px-6">
-            <div class="h-48 flex flex-col justify-center items-center">
+            <div class="h-64 md:h-48 flex flex-col justify-center items-center">
                 <p id="quoteText" class="serif text-4xl md:text-6xl italic gold-text mb-6 transition-all duration-1000 opacity-100">"Kitabein bolti hain, bas sunne wala chahiye."</p>
                 <p id="quoteAuthor" class="text-[10px] tracking-[0.6em] uppercase opacity-40">Sukoon-e-Dil ki Talash</p>
             </div>
@@ -500,7 +500,7 @@
         <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
             <div>
                 <h4 class="serif italic text-3xl gold-text mb-6">Dastaan</h4>
-                <p class="text-xs opacity-50 leading-loose">Dastaan is created by Mohommad Kaif, a lover of Urdu literature bringing timeless stories closer to every reader.</p>
+                <p class="text-xs opacity-50 leading-loose">Dastaan is a labour of love by Mohommad Kaif, a devoted reader of Urdu literature. It is a home for every reader seeking love, faith and sukoon between the lines, where each novel is handpicked so the magic of Urdu storytelling reaches you, wherever you are.</p>
             </div>
             <div>
                 <h4 class="text-[10px] tracking-[0.4em] uppercase mb-8 gold-text">Quick Navigation</h4>
@@ -631,6 +631,27 @@
                 }
             }
         });
+        // Quote strip: one quote at a time, fading out and in every 6 seconds
+        (function () {
+            const quotes = [
+                '"Kitabein bolti hain, bas sunne wala chahiye."',
+                '"Lafz kam pad jaate hain, jab dil bolna chahta hai."',
+                '"Kuch dastaanein padhi nahi jaatin, mehsoos ki jaati hain."',
+                '"Sukoon wahi hai, jahan lafz rooh ko chhoo jaayein."'
+            ];
+            const el = document.getElementById('quoteText');
+            if (!el) return;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let i = 0;
+            setInterval(() => {
+                if (document.hidden) return;
+                i = (i + 1) % quotes.length;
+                if (reduce) { el.textContent = quotes[i]; return; }
+                el.style.opacity = '0';
+                setTimeout(() => { el.textContent = quotes[i]; el.style.opacity = '1'; }, 1000);
+            }, 6000);
+        })();
+
         // Older browsers: fade out before going back to the entry page (newer ones use @view-transition)
         document.querySelectorAll('a[href="index.html"]').forEach(a => a.addEventListener('click', (e) => {
             if ('onpagereveal' in window) return;
