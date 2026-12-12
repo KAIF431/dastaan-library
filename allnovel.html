@@ -121,10 +121,13 @@
             display: flex;
             flex-direction: column;
         }
+        /* No lift on hover: moving the card under the mouse made it flicker up and down at its edge */
         .novel-card:hover {
             border: 1px solid var(--vintage-gold);
-            transform: translateY(-12px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 30px rgba(197, 160, 89, 0.18);
+        }
+        html .novel-card, html .novel-card.reveal {
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.4s ease, box-shadow 0.5s ease, background-color 0.4s ease !important;
         }
         .novel-card img {
             width: 100%; height: 380px; object-fit: cover;
