@@ -13,7 +13,16 @@
         html[data-theme="cream"] { background: #f8f4ee; }
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dastaan | Sukoon-e-Dil | Elite Library</title>
+    <title>Dastaan | Sukoon-e-Dil | Urdu Novel Library</title>
+    <meta name="description" content="A free library of Urdu novels: Peer-e-Kamil, Namal, Parda aur Mijaaz, the new Tawaaf-e-Zanjeer and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dastaan">
+    <meta property="og:title" content="Dastaan | Urdu Novel Library">
+    <meta property="og:description" content="A free library of Urdu novels: Peer-e-Kamil, Namal, Parda aur Mijaaz, the new Tawaaf-e-Zanjeer and more.">
+    <meta property="og:url" content="https://kaif431.github.io/dastaan-library/allnovel.html">
+    <meta property="og:image" content="https://kaif431.github.io/dastaan-library/tawaaf_e_zanjeer.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0c0907">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -238,6 +247,12 @@
         html[data-theme="cream"] .coming-soon { opacity: 0.8 !important; }
         html[data-theme="cream"] #backToTop { background: var(--accent-gold); color: #fff; }
         html[data-theme="cream"] ::-webkit-scrollbar-thumb { background: var(--accent-gold); }
+        /* Anchor links land below the sticky menu */
+        #novelGrid, #authors-section, #stats-section { scroll-margin-top: 130px; } /* extra 40px covers the reveal slide-up */
+        /* Phones and tablets can't hover, so show covers in colour there */
+        @media (hover: none) {
+            .novel-card img { filter: none; opacity: 1; }
+        }
     </style>
     <link rel="stylesheet" href="theme.css">
 </head>
@@ -253,7 +268,7 @@
         <div class="text-3xl serif italic gold-text tracking-tighter">Dastaan</div>
         
         <div class="md:hidden flex items-center gap-5">
-            <button type="button" class="text-xl gold-text cursor-pointer bg-transparent border-0" id="mobileSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">⚙️</button>
+            <button type="button" class="text-xl gold-text cursor-pointer bg-transparent border-0" id="mobileSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">&#9881;&#xFE0E;</button>
             <button type="button" class="text-2xl gold-text cursor-pointer bg-transparent border-0" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
         </div>
 
@@ -266,7 +281,7 @@
     </nav>
 
     <section class="max-w-6xl mx-auto pt-16 pb-12 md:pt-20 md:pb-14 px-6 text-center hero-animate">
-        <span class="text-[10px] uppercase tracking-[0.8em] gold-text opacity-70 mb-4 block">Est. 2026 | Premium Urdu Library</span>
+        <span class="text-[10px] uppercase tracking-[0.4em] md:tracking-[0.8em] gold-text opacity-70 mb-4 block">Est. 2026 | Premium Urdu Library</span>
         <h1 class="text-6xl md:text-8xl serif italic mb-6">Lafzon ki <span class="gold-text">Chashni</span></h1>
         <p class="max-w-2xl mx-auto opacity-50 font-light leading-relaxed text-sm md:text-base">
             From Salar's guidance to Jihan's healing — a place like no other, where every story shows your soul a new path.
@@ -335,7 +350,7 @@
                 <h2 class="text-3xl serif italic gold-text">Library Collection</h2>
                 <p class="text-[9px] uppercase tracking-[0.3em] opacity-40">Curated masterpieces for every soul</p>
             </div>
-            <a href="#novelGrid" class="text-[10px] uppercase tracking-widest gold-text hover:underline">Scroll Down</a>
+            <a href="#novelGrid" class="hidden sm:inline text-[10px] uppercase tracking-widest gold-text hover:underline">Scroll Down</a>
         </div>
     </section>
 
@@ -440,7 +455,7 @@
         </div>
     </section>
 
-    <section class="quote-band relative py-48 flex items-center justify-center overflow-hidden border-y border-white/5 bg-black/20">
+    <section class="quote-band relative py-20 md:py-48 flex items-center justify-center overflow-hidden border-y border-white/5 bg-black/20">
         <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&q=60&auto=format&fit=crop')] bg-fixed bg-cover bg-center"></div>
         <div class="relative z-10 text-center px-6">
             <div class="h-64 md:h-48 flex flex-col justify-center items-center">
@@ -450,13 +465,13 @@
         </div>
     </section>
 
-<section id="authors-section" class="max-w-7xl mx-auto py-32 px-6 border-t border-white/5 reveal">
+<section id="authors-section" class="max-w-7xl mx-auto py-20 md:py-32 px-6 border-t border-white/5 reveal">
     <div class="text-center mb-24">
         <h2 class="text-5xl serif italic gold-text">Legends of Storytelling</h2>
         <div class="w-24 h-[1px] bg-vintage-gold mx-auto mt-6 opacity-30"></div>
     </div>
     
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
         
         <div class="text-center group cursor-pointer p-6 rounded-2xl hover:bg-white/[0.02] transition-all duration-500" onclick="filterByAuthor('Mohammad')">
             <div class="w-20 h-20 mx-auto rounded-full border border-vintage-gold/30 flex items-center justify-center mb-6 group-hover:border-vintage-gold group-hover:bg-vintage-gold transition-all duration-700">
@@ -485,6 +500,15 @@
             <p class="text-[11px] leading-relaxed opacity-50 italic px-2">The architect of complex plots and psychological depth, known for her research-based thrilling narratives.</p>
         </div>
 
+        <div class="text-center group cursor-pointer p-6 rounded-2xl hover:bg-white/[0.02] transition-all duration-500" onclick="filterByAuthor('Sadiya Rajpoot')">
+            <div class="w-20 h-20 mx-auto rounded-full border border-vintage-gold/30 flex items-center justify-center mb-6 group-hover:border-vintage-gold group-hover:bg-vintage-gold transition-all duration-700">
+                <span class="serif text-2xl gold-text group-hover:text-deep-green">S</span>
+            </div>
+            <h3 class="text-xl serif italic gold-text mb-3">Sadiya Rajpoot</h3>
+            <p class="text-[8px] tracking-[0.3em] uppercase opacity-40 mb-4 font-bold">Love & Passion</p>
+            <p class="text-[11px] leading-relaxed opacity-50 italic px-2">Author of Ishq-e-Aatish, a story where love and pride meet face to face.</p>
+        </div>
+
     </div>
 </section>
 
@@ -510,9 +534,9 @@
                     <li><a href="#authors-section" class="hover:text-gold transition">Authors</a></li>
                 </ul>
             </div>
-          <div> <h4 class="text-[10px] tracking-[0.4em] uppercase mb-8 gold-text">Connect</h4> <div class="flex space-x-6 opacity-50"> <a href="https://www.instagram.com/tehzeeb_e_sukhan_431?igsi=OGNsc2o0dXU3cWlr" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-gold cursor-pointer transition"> Instagram </a> <a href="https://x.com/mohd_kaif_431" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-gold cursor-pointer transition"> Twitter </a> </div> </div>
+          <div> <h4 class="text-[10px] tracking-[0.4em] uppercase mb-8 gold-text">Connect</h4> <div class="flex space-x-6 opacity-50"> <a href="https://www.instagram.com/tehzeeb_e_sukhan_431?igsi=OGNsc2o0dXU3cWlr" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-gold cursor-pointer transition"> Instagram </a> <a href="https://x.com/mohd_kaif_431" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-gold cursor-pointer transition"> X </a> </div> </div>
         </div>
-        <div class="mt-20 pt-10 border-t border-white/5 text-center text-[10px] tracking-[0.5em] opacity-30 uppercase">&copy; 2026 Dastaan Sukoon-e-Dil.</div>
+        <div class="mt-20 pt-10 border-t border-white/5 text-center text-[10px] tracking-[0.25em] md:tracking-[0.5em] opacity-30 uppercase">&copy; 2026 Dastaan Sukoon-e-Dil.</div>
     </footer>
 
     <button type="button" id="backToTop" aria-label="Back to top" style="border:none;">↑</button>
