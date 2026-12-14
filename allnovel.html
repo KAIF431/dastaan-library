@@ -380,12 +380,14 @@
     </section>
 
     <!-- CONTINUE READING AUTO-RESUME BANNER -->
-    <div id="continueReadingBanner" class="hidden max-w-4xl mx-auto mb-10 p-5 border border-gold/40 rounded-2xl bg-gold/10 backdrop-blur-xl text-center flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="text-left">
-            <span class="text-[9px] uppercase tracking-[0.3em] gold-text block font-bold">🔖 Resume Reading</span>
-            <strong id="continueReadingText" class="text-base gold-serif italic">Peer-e-Kamil — Chapter 01 Part 02</strong>
+    <div class="max-w-4xl mx-auto px-6">
+        <div id="continueReadingBanner" class="hidden mb-10 p-5 border border-gold/40 rounded-2xl bg-gold/10 backdrop-blur-xl text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <span class="text-[9px] uppercase tracking-[0.3em] gold-text block font-bold">🔖 Resume Reading</span>
+                <strong id="continueReadingText" class="text-base gold-serif italic">Parda Aur Mijaaz — Chapter 1</strong>
+            </div>
+            <a id="continueReadingBtn" href="parda-aur-mijaaz/chapter1.html" class="px-8 py-2.5 bg-gold text-black text-xs uppercase tracking-widest font-bold rounded-full hover:opacity-90 transition flex-shrink-0">Continue →</a>
         </div>
-        <a id="continueReadingBtn" href="#" class="px-8 py-2.5 bg-gold text-black text-xs uppercase tracking-widest font-bold rounded-full hover:opacity-90 transition flex-shrink-0">Continue →</a>
     </div>
 
     <div id="novelGrid" class="max-w-4xl mx-auto text-center mb-20 px-6 reveal">
@@ -678,20 +680,28 @@
             scrollToGrid();
         }
 
-        // Initialize Continue Reading Banner
-        window.addEventListener('DOMContentLoaded', () => {
-            const lastRead = JSON.parse(localStorage.getItem('dastaan_last_read') || 'null');
-            if (lastRead && lastRead.filename) {
-                const banner = document.getElementById('continueReadingBanner');
-                const text = document.getElementById('continueReadingText');
-                const btn = document.getElementById('continueReadingBtn');
-                if (banner && text && btn) {
-                    text.innerText = `${lastRead.title} — Chapter ${lastRead.ch < 10 ? '0' + lastRead.ch : lastRead.ch} ${lastRead.ptTitle}`;
-                    btn.href = `${lastRead.filename}?ch=${lastRead.ch}&pt=${lastRead.pt}`;
-                    banner.classList.remove('hidden');
-                }
+        // Initialize Continue Reading Banner (connects Parda Aur Mijaaz progress)
+        function updateResumeBanner() {
+            const banner = document.getElementById('continueReadingBanner');
+            const text = document.getElementById('continueReadingText');
+            const btn = document.getElementById('continueReadingBtn');
+            if (!banner || !text || !btn) return;
+
+            let pardaCh = '';
+            try { pardaCh = localStorage.getItem('last_read_chapter') || ''; } catch (e) {}
+            const m = pardaCh.match(/^chapter([1-9]|1[0-2])\.html$/i);
+            if (m) {
+                text.innerText = `Parda Aur Mijaaz — Chapter ${m[1]}`;
+                btn.href = `parda-aur-mijaaz/${m[0]}`;
+                banner.classList.remove('hidden');
+                banner.style.display = 'flex';
+                return;
             }
-        });
+            banner.classList.add('hidden');
+            banner.style.display = 'none';
+        }
+        window.addEventListener('DOMContentLoaded', updateResumeBanner);
+        window.addEventListener('pageshow', updateResumeBanner);
         // Quote strip: one quote at a time, fading out and in every 6 seconds
         (function () {
             const quotes = [
