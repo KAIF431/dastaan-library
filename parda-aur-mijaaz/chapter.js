@@ -763,6 +763,10 @@ function promptNovelUnlock(targetHref) {
 
             if (inputVal.toLowerCase() === SECRET_NOVEL_PASSWORD.toLowerCase() || inputVal === SECRET_NOVEL_PASSWORD) {
                 localStorage.setItem("novel_unlocked", "true");
+                const curFile = window.location.pathname.split("/").pop();
+                if (/^chapter([1-9]|1[0-2])\.html$/i.test(curFile)) {
+                    localStorage.setItem("last_read_chapter", curFile);
+                }
                 lockModal.style.display = "none";
                 alert("🎉 Success! All Chapters are now Unlocked!");
                 updateChapterLockBadges();

@@ -42,7 +42,6 @@
             <a href="../allnovel.html" class="dn-link dn-back">← Dastaan</a>
             <div class="dn-actions">
                 <a href="home.html" class="dn-link">Overview</a>
-                <button type="button" class="dn-link audio-toggle-btn" onclick="toggleAmbient('calm', this)" title="Soft Calming Music">Sound</button>
                 <button type="button" class="dn-link" id="openChapters">Chapters</button>
                 <button type="button" class="dn-link" id="pardaHeaderSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">⚙️ Settings</button>
             </div>
@@ -394,8 +393,10 @@
     <script src="chapter.js?v=2"></script>
     <script src="../theme.js"></script>
     <script>
-        localStorage.setItem("last_read_chapter", "chapter12.html");
-        localStorage.setItem("last_read_title", "Chapter 12 — Khamosh Fasla");
+        if (localStorage.getItem("novel_unlocked") === "true") {
+            localStorage.setItem("last_read_chapter", "chapter12.html");
+            localStorage.setItem("last_read_title", "Chapter 12 — Khamosh Fasla");
+        }
     </script>
 </body>
 </html>
