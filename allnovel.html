@@ -427,7 +427,7 @@
                     <h3 class="text-3xl serif italic gold-text">Peer-e-Kamil</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Umera Ahmed</p>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When lost travellers find guidance, every darkness turns into light.</p>
-                    <span class="btn-elite coming-soon" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
+                    <a href="novel.html?n=peer-e-kamil" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
@@ -449,7 +449,7 @@
                     <h3 class="text-3xl serif italic gold-text">Aab-e-Hayat</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Umera Ahmed</p>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When life takes shape in the shade of faith, every trial becomes a new blessing.</p>
-                    <span class="btn-elite coming-soon" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
+                    <a href="novel.html?n=aab-e-hayat" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
@@ -460,7 +460,7 @@
                     <h3 class="text-3xl serif italic gold-text">Ishq-e-Aatish</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Sadiya Rajpoot</p>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When love and pride stand face to face, every spark becomes a story.</p>
-                    <span class="btn-elite coming-soon" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
+                    <a href="novel.html?n=ishq-e-aatish" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
@@ -471,7 +471,7 @@
                     <h3 class="text-3xl serif italic gold-text">Namal</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Nemrah Ahmed</p>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">When the journey for justice and truth begins, every hidden secret comes to light.</p>
-                    <span class="btn-elite coming-soon" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
+                    <a href="novel.html?n=namal" class="btn-elite">Read Now</a>
                 </div>
             </div>
 
@@ -482,7 +482,7 @@
                     <h3 class="text-3xl serif italic gold-text">Amar Bail</h3>
                     <p class="text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4">Umera Ahmed</p>
                     <p class="serif italic text-sm opacity-70 leading-relaxed mb-8">Some loves are like an undying vine: even when broken, they cling to the soul.</p>
-                    <span class="btn-elite coming-soon" style="opacity:0.6; pointer-events:none;">Coming Soon</span>
+                    <a href="novel.html?n=amar-bail" class="btn-elite">Read Now</a>
                 </div>
             </div>
         </div>
@@ -743,7 +743,7 @@
             if (novel.rating && /^\d+(\.\d+)?$/.test(String(novel.rating).trim())) {
                 const stars = document.createElement('span');
                 stars.className = 'text-[10px] gold-text';
-                stars.textContent = '★★★★★';
+                stars.textContent = parseFloat(novel.rating) < 4.5 ? '★★★★☆' : '★★★★★';
                 const num = document.createElement('span');
                 num.className = 'text-[11px] opacity-40 font-bold';
                 num.textContent = String(novel.rating).trim();

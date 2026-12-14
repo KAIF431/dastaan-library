@@ -1,1 +1,232 @@
-[]
+[
+  {
+    "slug": "peer-e-kamil",
+    "title": "Peer-e-Kamil",
+    "titlePrefix": "Peer-e-",
+    "titleAccent": "Kamil",
+    "tagline": "When lost travellers find guidance, every darkness turns into light.",
+    "cardTagline": "When lost travellers find guidance, every darkness turns into light.",
+    "heroDescription": "A timeless Urdu classic tracing the transformative spiritual journey of Salar Sikandar and Imama Hashim toward guidance and truth.",
+    "urduLine": "پیرِ کامل\nاندھیروں سے روشنی تک کا سفر",
+    "author": "Umera Ahmed",
+    "authorTagline": "Spiritual & Social Novelist",
+    "authorBio": [
+      "Umera Ahmed is one of the most influential modern Urdu writers, celebrated for weaving deep spiritual reflection with human vulnerability, repentance, and purpose.",
+      "Through Peer-e-Kamil and Aab-e-Hayat, her storytelling invites readers to examine faith, sincerity, and what it truly means to seek the Right Path."
+    ],
+    "year": "2004",
+    "category": "top",
+    "status": "Complete",
+    "rating": "4.9",
+    "cover": "content/peer-e-kamil/cover.jpg",
+    "coreSubtitle": "The Perfect Mentor",
+    "coreLead": "“Peer-e-Kamil” follows two contrasting souls — Imama Hashim, searching for truth at any cost, and Salar Sikandar, a prodigy gifted with brilliance yet haunted by emptiness — until guidance reshapes everything they once knew.",
+    "coreParagraphs": [
+      "Born into comfort yet estranged from peace, Salar Sikandar spends his youth testing boundaries without purpose. Across town, Imama Hashim makes a courageous decision rooted in conviction that upends her entire world.",
+      "Over years of distance, trials, remorse, and quiet prayer, their paths converge again under the light of hidayat — showing that no heart is too lost for mercy."
+    ],
+    "signatureQuote": "When lost travellers find guidance, every darkness turns into light.",
+    "relDynamic": "Trial, Guidance & Spiritual Awakening",
+    "characters": [
+      {
+        "name": "Salar Sikandar",
+        "role": "Protagonist · 01",
+        "bio": "Blessed with an extraordinary IQ yet restless in spirit, Salar travels through arrogance, heartbreak, and humbling grace before finding true peace in faith.",
+        "shortHint": "Prodigy with a 150+ IQ whose life transforms through humility and faith."
+      },
+      {
+        "name": "Imama Hashim",
+        "role": "Protagonist · 02",
+        "bio": "Determined, sincere, and unyielding in her pursuit of truth, Imama sacrifices comfort and family ties to stand firm upon what she believes.",
+        "shortHint": "Steadfast seeker of truth whose courage sets the entire journey in motion."
+      }
+    ],
+    "chaptersCount": 93,
+    "completedLabel": "Complete (93 Chapters)",
+    "locked": false
+  },
+  {
+    "slug": "aab-e-hayat",
+    "title": "Aab-e-Hayat",
+    "titlePrefix": "Aab-e-",
+    "titleAccent": "Hayat",
+    "tagline": "When life takes shape in the shade of faith, every trial becomes a new blessing.",
+    "cardTagline": "When life takes shape in the shade of faith, every trial becomes a new blessing.",
+    "heroDescription": "The sweeping sequel to Peer-e-Kamil, following Salar and Imama across years of family, devotion, integrity, and quiet resilience.",
+    "urduLine": "آبِ حیات\nایمان، صبر اور ذمہ داری کی داستان",
+    "author": "Umera Ahmed",
+    "authorTagline": "Spiritual & Social Novelist",
+    "authorBio": [
+      "Umera Ahmed is one of the most influential modern Urdu writers, celebrated for weaving deep spiritual reflection with human vulnerability, repentance, and purpose.",
+      "In Aab-e-Hayat, she expands the world of Peer-e-Kamil into marriage, parenthood, ethical leadership, and the quiet miracles of steadfast faith."
+    ],
+    "year": "2015",
+    "category": "classic",
+    "status": "Complete",
+    "rating": "4.7",
+    "cover": "content/aab-e-hayat/cover.jpg",
+    "coreSubtitle": "The Water of Life",
+    "coreLead": "Picking up years after Peer-e-Kamil, “Aab-e-Hayat” explores what happens after guidance is found — how faith shapes marriage, family, financial honesty, and generations to come.",
+    "coreParagraphs": [
+      "Salar and Imama navigate the realities of adulthood, raising their children with integrity while facing worldly temptations and moral tests.",
+      "Rich in emotional depth and Islamic ethics, Aab-e-Hayat reminds readers that true nourishment for the soul lies in rizq-e-halal, gratitude, and patience."
+    ],
+    "signatureQuote": "When life takes shape in the shade of faith, every trial becomes a new blessing.",
+    "relDynamic": "Faith, Family & Enduring Devotion",
+    "characters": [
+      {
+        "name": "Salar Sikandar",
+        "role": "Protagonist · 01",
+        "bio": "Now a devoted husband, father, and man of principle, Salar strives to uphold honesty and spiritual stillness amid worldly pressures.",
+        "shortHint": "Devoted husband and ethical leader anchored in gratitude and principle."
+      },
+      {
+        "name": "Imama Hashim",
+        "role": "Protagonist · 02",
+        "bio": "Quietly resilient and compassionate, Imama anchors her household in faith, wisdom, and grace through every storm.",
+        "shortHint": "Heart of the household, balancing patience, wisdom, and quiet strength."
+      }
+    ],
+    "chaptersCount": 145,
+    "completedLabel": "Complete (145 Chapters)",
+    "locked": false
+  },
+  {
+    "slug": "ishq-e-aatish",
+    "title": "Ishq-e-Aatish",
+    "titlePrefix": "Ishq-e-",
+    "titleAccent": "Aatish",
+    "tagline": "When love and pride stand face to face, every spark becomes a story.",
+    "cardTagline": "When love and pride stand face to face, every spark becomes a story.",
+    "heroDescription": "An intense romantic Urdu drama by Sadiya Rajpoot where ego, family ties, and undeniable devotion collide.",
+    "urduLine": "عشقِ آتش\nانا اور محبت کا ٹکراؤ",
+    "author": "Sadiya Rajpoot",
+    "authorTagline": "Romantic & Emotional Novelist",
+    "authorBio": [
+      "Sadiya Rajpoot is admired for deeply expressive Urdu fiction centered around fierce emotions, pride, loyalty, and domestic relationships.",
+      "Her writing captures how unspoken feelings and wounded ego test the strongest hearts."
+    ],
+    "year": "2023",
+    "category": "classic",
+    "status": "Complete",
+    "rating": "4.4",
+    "cover": "content/ishq-e-aatish/cover.jpg",
+    "coreSubtitle": "Love & Pride Collide",
+    "coreLead": "“Ishq-e-Aatish” tells the fiery story of Wajdaan and Komal — two hearts bound by family yet divided by wounded pride, misunderstandings, and unyielding temperament.",
+    "coreParagraphs": [
+      "Where sharp words mask hidden tenderness, every encounter turns into a quiet battle between ego and affection.",
+      "Across moments of heartbreak and realization, Wajdaan and Komal discover that love only survives when pride finally bows."
+    ],
+    "signatureQuote": "When love and pride stand face to face, every spark becomes a story.",
+    "relDynamic": "Sparks of Pride & Devotion",
+    "characters": [
+      {
+        "name": "Wajdaan",
+        "role": "Protagonist · 01",
+        "bio": "Intense, proud, and protective at heart, Wajdaan struggles between his unforgiving ego and feelings he cannot silence.",
+        "shortHint": "Fierce and proud hero torn between ego and unspoken love."
+      },
+      {
+        "name": "Komal",
+        "role": "Protagonist · 02",
+        "bio": "Dignified yet emotionally vulnerable, Komal endures heartbreak while holding tightly to self-respect and quiet patience.",
+        "shortHint": "Graceful heroine standing firm amidst pride and misunderstanding."
+      }
+    ],
+    "chaptersCount": 19,
+    "completedLabel": "Complete (19 Chapters)",
+    "locked": false
+  },
+  {
+    "slug": "namal",
+    "title": "Namal",
+    "titlePrefix": "",
+    "titleAccent": "Namal",
+    "tagline": "When the journey for justice and truth begins, every hidden secret comes to light.",
+    "cardTagline": "When the journey for justice and truth begins, every hidden secret comes to light.",
+    "heroDescription": "Nemrah Ahmed's gripping mystery-thriller saga of justice, betrayal, survival, and divine justice inspired by Surah An-Naml.",
+    "urduLine": "نمل\nانصاف، راز اور بقا کی داستان",
+    "author": "Nemrah Ahmed",
+    "authorTagline": "Mystery & Thrilling Saga Writer",
+    "authorBio": [
+      "Nemrah Ahmed is celebrated across Urdu literature for research-driven plots, razor-sharp suspense, and Qur'anic thematic depth.",
+      "In Namal, she crafts a multi-layered narrative of family politics, courtroom battles, and moral reckoning."
+    ],
+    "year": "2014",
+    "category": "classic",
+    "status": "Complete",
+    "rating": "4.6",
+    "cover": "content/namal/cover.jpg",
+    "coreSubtitle": "Truth Beneath Silence",
+    "coreLead": "“Namal” follows the tangled fates of the Hashim Kardar clan, Zumar Yousuf, and Faris Ghazi — where a single crime unravels years of hidden agendas, loyalty, and pursuit of justice.",
+    "coreParagraphs": [
+      "Framed by courtroom tension and survival instincts, every character carries secrets that blur the line between ally and adversary.",
+      "Driven by resilience and wisdom, Namal asks what price a soul must pay when truth demands courage."
+    ],
+    "signatureQuote": "When the journey for justice and truth begins, every hidden secret comes to light.",
+    "relDynamic": "Justice, Secrets & Resilience",
+    "characters": [
+      {
+        "name": "Faris Ghazi",
+        "role": "Protagonist · 01",
+        "bio": "Calm, razor-sharp, and haunted by betrayal, Faris walks a thin line between survival and clearing his name.",
+        "shortHint": "Calculating and resilient protagonist seeking truth after betrayal."
+      },
+      {
+        "name": "Zumar Yousuf",
+        "role": "Protagonist · 02",
+        "bio": "A principled, sharp-minded district attorney determined to uncover the truth no matter how high the cost.",
+        "shortHint": "Fearless prosecutor driven by integrity and justice."
+      }
+    ],
+    "chaptersCount": 165,
+    "completedLabel": "Complete (165 Chapters)",
+    "locked": false
+  },
+  {
+    "slug": "amar-bail",
+    "title": "Amar Bail",
+    "titlePrefix": "Amar ",
+    "titleAccent": "Bail",
+    "tagline": "Some loves are like an undying vine: even when broken, they cling to the soul.",
+    "cardTagline": "Some loves are like an undying vine: even when broken, they cling to the soul.",
+    "heroDescription": "Umera Ahmed's poignant tragedy of Umar Jehangir and Alizey Sikandar — exploring flawed love, corruption, and inescapable fate.",
+    "urduLine": "امربیل\nادھوری محبت اور مقدر کا نوحہ",
+    "author": "Umera Ahmed",
+    "authorTagline": "Spiritual & Social Novelist",
+    "authorBio": [
+      "Umera Ahmed captures both soaring idealism and stark human frailty across modern Pakistani society.",
+      "In Amar Bail, she paints a haunting portrait of love tangled inside privilege, loneliness, and moral decay."
+    ],
+    "year": "2002",
+    "category": "classic",
+    "status": "Complete",
+    "rating": "4.3",
+    "cover": "content/amar-bail/cover.jpg",
+    "coreSubtitle": "The Undying Vine",
+    "coreLead": "“Amar Bail” portrays the tragic, deeply flawed bond between Umar Jehangir and Alizey Sikandar — two wounded souls bound to each other like a rootless vine clinging desperately to life.",
+    "coreParagraphs": [
+      "Set against bureaucratic power, broken families, and quiet longing, Umar tries to outrun his past while Alizey searches for belonging.",
+      "Poignant and unforgettable, Amar Bail remains one of Urdu literature's most heartbreaking explorations of love and consequence."
+    ],
+    "signatureQuote": "Some loves are like an undying vine: even when broken, they cling to the soul.",
+    "relDynamic": "Wounded Souls & Inescapable Fate",
+    "characters": [
+      {
+        "name": "Umar Jehangir",
+        "role": "Protagonist · 01",
+        "bio": "Charismatic, troubled, and cynical yet deeply protective of Alizey, Umar fights demons inherited from power and loneliness.",
+        "shortHint": "Complex, flawed anti-hero torn between cynicism and devotion."
+      },
+      {
+        "name": "Alizey Sikandar",
+        "role": "Protagonist · 02",
+        "bio": "Sensitive and longing for stability, Alizey finds her heart entangled forever in Umar's turbulent world.",
+        "shortHint": "Quietly enduring soul bound to Umar through heartbreak and loyalty."
+      }
+    ],
+    "chaptersCount": 41,
+    "completedLabel": "Complete (41 Chapters)",
+    "locked": false
+  }
+]
