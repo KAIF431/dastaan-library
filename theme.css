@@ -49,13 +49,17 @@ body[data-theme="cream"], html[data-theme="cream"] {
 html[data-font="literata"], body[data-font="literata"] { font-family: 'Literata', serif !important; }
 
 /* Global Smooth Transitions */
+html {
+    scrollbar-gutter: stable;
+}
+
 html, body {
     background-color: var(--bg-main) !important;
     color: var(--text-primary) !important;
     transition: background-color 0.4s ease, color 0.4s ease !important;
 }
 
-section, header, footer, nav, div, article, .section-card, .novel-card {
+section, header, footer, nav, div:not(#pardaSettingsOverlay):not(#pardaSettingsPanel):not(#themeToast), article, .section-card, .novel-card {
     transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
 }
 
@@ -146,12 +150,13 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
     position: fixed;
     inset: 0;
     /* light veil so the theme change behind the panel is easy to see */
-    background: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(2px);
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(3px);
     z-index: 100000;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.28s ease !important;
+    will-change: opacity;
 }
 
 #pardaSettingsOverlay.active {
@@ -163,7 +168,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
     position: fixed;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%) scale(0.95);
+    transform: translate(-50%, -48%) scale(0.96);
     width: 90%;
     max-width: 440px;
     background: var(--bg-drawer);
@@ -174,7 +179,8 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
     z-index: 100001;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: opacity, transform;
 }
 
 #pardaSettingsPanel.active {

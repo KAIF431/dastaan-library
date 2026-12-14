@@ -31,6 +31,7 @@ body[data-theme="cream"], html[data-theme="cream"] {
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
+    scrollbar-gutter: stable;
     background-color: var(--bg-main);
     color: var(--text-primary);
 }
@@ -1341,17 +1342,19 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 }
 #themeToast.show { opacity: 1; transform: translate(-50%, 0); }
 #pardaSettingsOverlay {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(2px);
-    z-index: 100000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(3px);
+    z-index: 100000; opacity: 0; pointer-events: none; transition: opacity 0.28s ease !important;
+    will-change: opacity;
 }
 #pardaSettingsOverlay.active { opacity: 1; pointer-events: auto; }
 #pardaSettingsPanel {
-    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.95);
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%) scale(0.96);
     width: 90%; max-width: 440px; background: var(--bg-drawer);
     border: 1px solid var(--accent-gold); border-radius: 24px; padding: 30px 24px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 40px var(--accent-glow);
     z-index: 100001; opacity: 0; pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: opacity, transform;
 }
 #pardaSettingsPanel.active { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
 .settings-grid-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
