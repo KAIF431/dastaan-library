@@ -10,13 +10,13 @@
     <meta property="og:description" content="Read Chapter 11 of Parda Aur Mijaaz by Mohammad on Dastaan.">
     <meta property="og:image" content="cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../theme.css?v=2">
-    <link rel="stylesheet" href="chapter.css?v=7">
+    <link rel="stylesheet" href="chapter.css?v=8">
     <style>
         @view-transition { navigation: auto; }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
@@ -28,6 +28,7 @@
             var t = localStorage.getItem("selectedTheme") || localStorage.getItem("parda_theme") || "dark";
             document.documentElement.setAttribute("data-theme", t === "cream" ? "cream" : "dark");
             document.documentElement.setAttribute("data-font", "literata");
+            if (sessionStorage.getItem("parda_session_unlocked") !== "true") { document.documentElement.classList.add("chapter-locked"); }
         })();
     </script>
 </head>
@@ -614,10 +615,10 @@
 
     <button type="button" id="backToTop" aria-label="Back to top">↑</button>
 
-    <script src="chapter.js?v=6"></script>
+    <script src="chapter.js?v=7"></script>
     <script src="../theme.js"></script>
     <script>
-        if (localStorage.getItem("novel_unlocked") === "true") {
+        if (sessionStorage.getItem("parda_session_unlocked") === "true") {
             localStorage.setItem("last_read_chapter", "chapter11.html");
             localStorage.setItem("last_read_title", "Chapter 11");
         }

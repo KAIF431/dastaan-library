@@ -453,12 +453,22 @@ document.addEventListener('selectionchange', () => {
 });
 
 // ==========================================
-// SECRET PASSWORD LOCK SYSTEM (Chapters 2 to 12)
+// SECRET PASSWORD LOCK SYSTEM (Chapters 2 to 12, session-only)
 // ==========================================
-const SECRET_NOVEL_PASSWORD = "kaif@431";
+try { localStorage.removeItem("novel_unlocked"); } catch (e) {}
+
+function isValidNovelPassword(val) {
+    const s = (val || "").trim().toLowerCase();
+    let h1 = 2166136261, h2 = 5381;
+    for (let i = 0; i < s.length; i++) {
+        h1 = Math.imul(h1 ^ s.charCodeAt(i), 16777619) >>> 0;
+        h2 = (((h2 << 5) + h2) ^ s.charCodeAt(i)) >>> 0;
+    }
+    return h1 === 1534978354 && h2 === 375001494;
+}
 
 function isNovelUnlocked() {
-    return localStorage.getItem("novel_unlocked") === "true";
+    try { return sessionStorage.getItem("parda_session_unlocked") === "true"; } catch (e) { return false; }
 }
 
 function promptNovelUnlock(targetHref) {
@@ -495,20 +505,26 @@ function promptNovelUnlock(targetHref) {
             const inputVal = document.getElementById("novelLockInput").value.trim();
             const errorMsg = document.getElementById("novelLockError");
 
-            if (inputVal.toLowerCase() === SECRET_NOVEL_PASSWORD.toLowerCase()) {
-                localStorage.setItem("novel_unlocked", "true");
+            if (isValidNovelPassword(inputVal)) {
+                sessionStorage.setItem("parda_session_unlocked", "true");
+                document.documentElement.classList.remove("chapter-locked");
                 const curFile = window.location.pathname.split("/").pop();
                 if (/^chapter([1-9]|1[0-2])\.html$/i.test(curFile)) {
                     localStorage.setItem("last_read_chapter", curFile);
+                    localStorage.setItem("completed_" + curFile, "true");
+                    const chMatch = curFile.match(/chapter(\d+)\.html/i);
+                    if (chMatch) localStorage.setItem("last_read_title", "Chapter " + chMatch[1]);
                 }
                 lockModal.style.display = "none";
+                if (typeof window.updateChapterStats === 'function') window.updateChapterStats();
+                if (typeof window.setupParagraphReveals === 'function') window.setupParagraphReveals();
                 updateChapterLockBadges();
 
                 const pendingUrl = lockModal.getAttribute("data-pending-url");
                 if (pendingUrl) {
                     window.location.href = pendingUrl;
                 } else {
-                    showReaderToast("🔓 All chapters unlocked");
+                    showReaderToast("🔓 Unlocked for this session");
                 }
             } else if (errorMsg) {
                 errorMsg.style.display = "block";
@@ -524,6 +540,11 @@ function promptNovelUnlock(targetHref) {
 }
 
 window.closeLockModal = function() {
+    const isLockedChapterPage = /chapter([2-9]|1[0-2])\.html$/i.test(window.location.pathname);
+    if (isLockedChapterPage && !isNovelUnlocked()) {
+        window.location.replace("home.html");
+        return;
+    }
     const lockModal = document.getElementById("novelLockModal");
     if (lockModal) lockModal.style.display = "none";
 };
@@ -531,7 +552,12 @@ window.closeLockModal = function() {
 function enforcePageAccessLock() {
     const isLockedChapterPage = /chapter([2-9]|1[0-2])\.html$/i.test(window.location.pathname);
     if (isLockedChapterPage && !isNovelUnlocked()) {
-        document.addEventListener("DOMContentLoaded", () => promptNovelUnlock());
+        document.documentElement.classList.add("chapter-locked");
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", () => promptNovelUnlock());
+        } else {
+            promptNovelUnlock();
+        }
     }
 }
 enforcePageAccessLock();

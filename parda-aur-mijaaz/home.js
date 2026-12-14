@@ -97,16 +97,30 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ==========================================
-// SECRET PASSWORD LOCK SYSTEM
+// SECRET PASSWORD LOCK SYSTEM (Session-only: locks again when tab closes)
 // ==========================================
 
-const SECRET_NOVEL_PASSWORD = "kaif@431";
+try { localStorage.removeItem("novel_unlocked"); } catch (e) {}
+
+function isValidNovelPassword(val) {
+    const s = (val || "").trim().toLowerCase();
+    let h1 = 2166136261, h2 = 5381;
+    for (let i = 0; i < s.length; i++) {
+        h1 = Math.imul(h1 ^ s.charCodeAt(i), 16777619) >>> 0;
+        h2 = (((h2 << 5) + h2) ^ s.charCodeAt(i)) >>> 0;
+    }
+    return h1 === 1534978354 && h2 === 375001494;
+}
 
 function isNovelUnlocked() {
-    return false;
+    try { return sessionStorage.getItem("parda_session_unlocked") === "true"; } catch (e) { return false; }
 }
 
 function promptNovelUnlock(targetHref) {
+    if (isNovelUnlocked()) {
+        if (targetHref) window.location.href = targetHref;
+        return true;
+    }
 
     let lockModal = document.getElementById("novelLockModal");
 
@@ -207,11 +221,9 @@ function promptNovelUnlock(targetHref) {
             const inputVal =
                 inputField.value.trim();
 
-            if (
-                inputVal.toLowerCase() ===
-                SECRET_NOVEL_PASSWORD.toLowerCase()
-            ) {
-                localStorage.setItem("novel_unlocked", "true");
+            if (isValidNovelPassword(inputVal)) {
+                sessionStorage.setItem("parda_session_unlocked", "true");
+                updateChapterLockBadges();
 
                 const pendingUrl =
                     lockModal.getAttribute("data-pending-url");
@@ -346,6 +358,7 @@ enforcePageAccessLock();
 // ==========================================
 
 function updateChapterLockBadges() {
+    const unlocked = isNovelUnlocked();
 
     document
         .querySelectorAll(".chapter-link")
@@ -377,11 +390,13 @@ function updateChapterLockBadges() {
                 link.appendChild(badge);
             }
 
-            badge.style.color =
-                "var(--accent-gold)";
-
-            badge.textContent =
-                "🔒 Locked";
+            if (unlocked) {
+                badge.style.color = "#52b788";
+                badge.textContent = "🔓 Unlocked";
+            } else {
+                badge.style.color = "var(--accent-gold)";
+                badge.textContent = "🔒 Locked";
+            }
         });
 }
 
@@ -415,7 +430,7 @@ document.addEventListener("click", function(e) {
             href
         );
 
-    if (isLockedChapter) {
+    if (isLockedChapter && !isNovelUnlocked()) {
 
         e.preventDefault();
         e.stopPropagation();
