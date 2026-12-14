@@ -424,9 +424,29 @@ document.addEventListener("click", function(e) {
 
 });
 
+function updateContinueReadingButton() {
+    const btn = document.getElementById("mainReadBtn");
+    if (!btn) return;
+    const label = btn.querySelector(".btn-label");
+    let lastCh = "";
+    try {
+        lastCh = localStorage.getItem("last_read_chapter") || "";
+    } catch (e) {}
+
+    const m = lastCh.match(/^chapter([1-9]|1[0-2])\.html$/i);
+    if (m) {
+        btn.setAttribute("href", lastCh);
+        if (label) label.textContent = `Continue Reading (Ch ${m[1]})`;
+    } else {
+        btn.setAttribute("href", "chapter1.html");
+        if (label) label.textContent = "Continue Reading";
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     loadSavedHomeHighlights();
     updateChapterLockBadges();
+    updateContinueReadingButton();
 
     const contactForm = document.getElementById("contactForm");
     if (contactForm) {
@@ -476,3 +496,4 @@ document.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("load", () => {
     if (window.location.hash === "#chapters" && typeof window.openChapters === "function") window.openChapters();
 });
+window.addEventListener("pageshow", updateContinueReadingButton);

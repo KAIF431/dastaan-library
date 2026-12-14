@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../theme.css">
-    <link rel="stylesheet" href="home.css?v=3">
+    <link rel="stylesheet" href="home.css?v=4">
     <style>
         /* Same smooth fade as the Dastaan library pages (same site, so the browser crossfades between them) */
         @view-transition { navigation: auto; }
@@ -40,6 +40,7 @@
 
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-outline" id="cursorOutline"></div>
+<div id="scrollProgress"></div>
 
 <header class="site-header dastaan-nav">
     <a href="home.html" class="dn-logo">Parda Aur Mijaaz</a>
@@ -62,44 +63,33 @@
     <!-- HERO SECTION -->
     <section class="home-hero" id="home">
         <div class="hero-grid-container">
-            <!-- Visual Book Cover Showcase (left side, matching Dastaan Masterpiece Showcase) -->
-            <div class="hero-visual-card">
-                <img src="cover.jpg" alt="Parda Aur Mijaaz Novel Cover" style="view-transition-name: novel-cover;">
-            </div>
-
             <div class="hero-content">
-                <div class="hero-badge">
+                <div class="hero-badge hero-stagger">
                     <span class="pulse-dot"></span> AN URDU NOVEL BY MOHAMMAD · 2026
                 </div>
 
-                <h1>Parda <em>Aur Mijaaz</em></h1>
+                <h1 class="hero-stagger">Parda <em>Aur Mijaaz</em></h1>
 
-                <div class="hero-divider"></div>
+                <div class="hero-divider hero-stagger"></div>
 
-                <p class="hero-urdu">
+                <p class="hero-urdu hero-stagger">
                     پردہ اس کا لباس نہیں،<br>پردہ اس کا مزاج ہے
                 </p>
 
-                <p class="hero-description">
+                <p class="hero-description hero-stagger">
                     A rich literary journey unraveling the deep mysteries of human temperament, quiet grace, and unspoken emotions.
                 </p>
 
-                <div class="hero-buttons">
+                <div class="hero-buttons hero-stagger">
                     <a href="chapter1.html" class="primary-button" id="mainReadBtn">
-                        Begin Reading <span class="arrow">→</span>
+                        <span class="btn-label">Continue Reading</span> <span class="arrow">→</span>
                     </a>
                     <button type="button" class="secondary-button" id="exploreIndexBtn" onclick="openChapters(event)">
                         Explore Index (12 Chapters)
                     </button>
                 </div>
 
-                <!-- Dynamic Last Read Resume Bar -->
-                <div class="resume-reading-bar" id="resumeBar" style="display: none;">
-                    <span>🔖 Continue from where you left:</span>
-                    <a href="chapter1.html" id="resumeLink">Chapter 01</a>
-                </div>
-
-                <div class="hero-meta">
+                <div class="hero-meta hero-stagger">
                     <div class="meta-item">
                         <small>AUTHOR</small>
                         <strong>Mohammad</strong>
@@ -114,30 +104,31 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Visual Book Cover Showcase (right side) -->
+            <div class="hero-visual-card hero-cover-in">
+                <img src="cover.jpg" alt="Parda Aur Mijaaz Novel Cover" style="view-transition-name: novel-cover;">
+            </div>
         </div>
     </section>
 
-    <!-- THE CORE STORY (Open Full-Screen Dastaan Section) -->
-    <section class="content-section open-section" id="about">
+    <!-- THE CORE STORY (Open 2-Column Editorial Layout, no 01 badge) -->
+    <section class="content-section open-section reveal" id="about">
         <div class="section-heading dastaan-heading">
             <div>
                 <h2>The Core Story</h2>
                 <p class="section-sub">Beneath the Veil of Silence</p>
             </div>
-            <span class="section-kicker">01 · Synopsis</span>
+            <span class="section-kicker">Synopsis</span>
         </div>
 
-        <div class="synopsis-grid">
-            <div class="synopsis-badge">01</div>
+        <div class="synopsis-editorial">
             <div class="synopsis-text">
-                <p>
+                <p class="synopsis-lead">
                     “Parda Aur Mijaaz” is a profound exploration of unspoken devotion, quiet dignity, boundaries, and the values that shape a person from within. It is a story where silence speaks louder than words, where modesty is not merely something worn, but something deeply lived.
                 </p>
                 <p>
                     At its heart are <span class="vocab-word" data-meaning="Modesty / Dignity (حیا)">Haya</span> and <span class="vocab-word" data-meaning="Temperament / Disposition (مزاج)">Mijaaz</span> — two concepts that reveal the difference between what the world sees and what the soul carries within. Haya is more than modesty; it is the quiet awareness of one's worth, boundaries, and presence. Mijaaz is more than temperament; it is the character reflected in one's choices, silence, patience, and principles.
-                </p>
-                <p class="urdu-quote-inline">
-                    ہر ملاقات ایک سوال ہے، ہر خاموشی ایک جواب، اور ہر پردہ اپنے پیچھے ایک الگ دنیا رکھتا ہے۔
                 </p>
                 <p>
                     Every meeting leaves behind a question.
@@ -151,32 +142,42 @@
                     Parda Aur Mijaaz is not simply about what is hidden from the world. It is about discovering what lies beneath the silence — the emotions, principles, devotion, and strength that quietly define a person.
                 </p>
             </div>
-        </div>
 
-        <!-- Novel Progress Bar -->
-        <div class="progress-box">
-            <div class="progress-info">
-                <span>Novel Completion Status</span>
-                <strong>100% Complete (All 12 Chapters Available)</strong>
-            </div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" style="width: 100%;"></div>
-            </div>
+            <aside class="synopsis-aside">
+                <div class="urdu-quote-card">
+                    <span class="quote-mark">✦</span>
+                    <p class="urdu-quote-inline">
+                        ہر ملاقات ایک سوال ہے، ہر خاموشی ایک جواب، اور ہر پردہ اپنے پیچھے ایک الگ دنیا رکھتا ہے۔
+                    </p>
+                </div>
+
+                <!-- Novel Progress Bar -->
+                <div class="progress-box">
+                    <div class="progress-info">
+                        <span>Novel Completion Status</span>
+                        <strong>100% Complete</strong>
+                    </div>
+                    <p class="progress-sub">All 12 Chapters Available</p>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </aside>
         </div>
     </section>
 
     <!-- CHARACTERS & SOULS (Adjusted Dastaan Cards) -->
-    <section class="content-section open-section" id="characters">
+    <section class="content-section open-section reveal" id="characters">
         <div class="section-heading dastaan-heading">
             <div>
                 <h2>Characters &amp; Souls</h2>
                 <p class="section-sub">Protagonists &amp; unspoken dynamics</p>
             </div>
-            <span class="section-kicker">02 · Profiles</span>
+            <span class="section-kicker">Profiles</span>
         </div>
 
         <div class="character-grid">
-            <article class="character-card dastaan-card">
+            <article class="character-card dastaan-card reveal">
                 <div class="character-card-header">
                     <div class="character-monogram">F</div>
                     <span class="character-role">Protagonist · 01</span>
@@ -185,7 +186,7 @@
                 <p>Fahad is a simple, mature and family-oriented young man. He is calm and responsible, but becomes playful and carefree around his close friends, especially Qasim. He is connected to his faith and values prayer, respect, modesty and family. He is not someone who easily gets attracted by looks; he believes in controlling his emotions and keeping things within halal boundaries. Deep down, he is sensitive and thoughtful, but he takes time to understand his own feelings.</p>
             </article>
 
-            <article class="character-card dastaan-card">
+            <article class="character-card dastaan-card reveal">
                 <div class="character-card-header">
                     <div class="character-monogram">A</div>
                     <span class="character-role">Protagonist · 02</span>
@@ -196,7 +197,7 @@
         </div>
 
         <!-- Character Relationship Map -->
-        <div class="rel-map-wrapper">
+        <div class="rel-map-wrapper reveal">
             <h3>Character Relationship Web</h3>
             <div class="rel-map">
                 <div class="rel-node">Fahad</div>
@@ -209,17 +210,17 @@
     </section>
 
     <!-- ABOUT THE AUTHOR (Adjusted Dastaan Card) -->
-    <section class="content-section open-section" id="author">
+    <section class="content-section open-section reveal" id="author">
         <div class="section-heading dastaan-heading">
             <div>
                 <h2>About The Author</h2>
                 <p class="section-sub">The mind behind the novel</p>
             </div>
-            <span class="section-kicker">03 · Writer</span>
+            <span class="section-kicker">Writer</span>
         </div>
 
         <div class="author-card-wrapper">
-            <div class="author-card dastaan-card">
+            <div class="author-card dastaan-card reveal">
                 <div class="author-badge" aria-hidden="true">M</div>
 
                 <div class="author-info">
@@ -243,7 +244,7 @@
     </section>
 
     <!-- MORE ON DASTAAN (No upcoming teaser) -->
-    <section class="content-section open-section more-dastaan-section">
+    <section class="content-section open-section more-dastaan-section reveal">
         <div class="more-dastaan-box">
             <div>
                 <span class="section-kicker">Dastaan · Sukoon-e-Dil</span>
@@ -256,7 +257,7 @@
 </main>
 
 <!-- FULL-WIDTH SIGNATURE QUOTE BAND (Near Contact Us & Footer, Dastaan Style) -->
-<section class="quote-band">
+<section class="quote-band reveal">
     <div class="quote-band-bg" aria-hidden="true"></div>
     <div class="quote-band-inner">
         <p class="quote-band-text">"Parda uska libaas nahi... mijaaz hai."</p>
@@ -372,7 +373,7 @@
 
 <div class="settings-overlay" id="settingsOverlay" onclick="closeAllDrawers()"></div>
 
-<script src="home.js?v=10.0"></script>
+<script src="home.js?v=11.0"></script>
 <script src="../theme.js"></script>
 <script>
     const dot = document.getElementById("cursorDot");
@@ -384,6 +385,34 @@
             dot.style.top = e.clientY + "px";
             outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: "forwards" });
         });
+    }
+
+    // Top gold scroll progress bar
+    const scrollProgress = document.getElementById("scrollProgress");
+    if (scrollProgress) {
+        const updateProgress = () => {
+            const top = document.documentElement.scrollTop || document.body.scrollTop;
+            const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            scrollProgress.style.width = (max > 0 ? (top / max) * 100 : 0) + "%";
+        };
+        window.addEventListener("scroll", updateProgress, { passive: true });
+        window.addEventListener("load", updateProgress);
+    }
+
+    // Scroll reveal animation
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => io.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add("active"));
     }
 
     document.querySelectorAll('.dn-links a, .footer-nav a[href^="#"]').forEach(function(link) {
