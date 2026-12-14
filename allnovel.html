@@ -221,6 +221,8 @@
         @media (max-width: 768px) {
             .cursor-dot, .cursor-outline { display: none; }
             body { cursor: auto; }
+            nav.scrolled { padding: 10px 20px; }
+            #navLinks.flex-col #pardaHeaderSettingsBtn { display: none; }
             .text-7xl { font-size: 3.5rem; line-height: 1; }
             .text-9xl { font-size: 4.5rem; line-height: 1; }
             .novel-card img { height: 260px; }
@@ -246,6 +248,7 @@
         html[data-theme="cream"] .btn-elite::before { background: var(--accent-gold); }
         html[data-theme="cream"] .btn-elite:hover { color: #fff; }
         html[data-theme="cream"] .hover\:bg-gold:hover { color: #fff !important; }
+        html[data-theme="cream"] .cat-btn.active { background: var(--accent-gold); color: #fff; }
         html[data-theme="cream"] .coming-soon { opacity: 0.8 !important; }
         html[data-theme="cream"] #backToTop { background: var(--accent-gold); color: #fff; }
         html[data-theme="cream"] ::-webkit-scrollbar-thumb { background: var(--accent-gold); }
@@ -277,7 +280,7 @@
     <div class="cursor-outline" id="cursorOutline"></div>
     <div id="scrollProgress"></div>
 
-    <nav class="py-5 px-10 flex justify-between items-center" id="mainNav">
+    <nav class="py-5 px-5 md:px-10 flex justify-between items-center" id="mainNav">
         <div class="text-3xl serif italic gold-text tracking-tighter">Dastaan</div>
         
         <div class="md:hidden flex items-center gap-5">
@@ -347,8 +350,8 @@
 
                     <!-- ACTION BUTTONS -->
                     <div class="pt-6 flex flex-wrap gap-4 justify-center lg:justify-start">
-                        <a href="parda-aur-mijaaz/home.html" class="px-10 py-4 bg-gold text-black text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:opacity-90 hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(197,160,89,0.4)]">📖 Read Masterpiece</a>
-                        <a href="parda-aur-mijaaz/home.html#chapters" class="px-10 py-4 border border-gold text-gold text-xs uppercase tracking-[0.3em] font-bold rounded-full hover:bg-gold hover:text-black hover:scale-105 transition-all duration-300">📚 Explore 12 Chapters</a>
+                        <a href="parda-aur-mijaaz/home.html" class="px-7 sm:px-10 py-3.5 sm:py-4 bg-gold text-black text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] font-bold rounded-full hover:opacity-90 hover:scale-105 transition-all duration-300 shadow-[0_0_30px_rgba(197,160,89,0.4)]">📖 Read Masterpiece</a>
+                        <a href="parda-aur-mijaaz/home.html#chapters" class="px-7 sm:px-10 py-3.5 sm:py-4 border border-gold text-gold text-[11px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] font-bold rounded-full hover:bg-gold hover:text-black hover:scale-105 transition-all duration-300">📚 Explore 12 Chapters</a>
                     </div>
 
                 </div>
@@ -471,8 +474,8 @@
     <section class="quote-band relative py-20 md:py-48 flex items-center justify-center overflow-hidden border-y border-white/5 bg-black/20">
         <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&q=60&auto=format&fit=crop')] bg-fixed bg-cover bg-center"></div>
         <div class="relative z-10 text-center px-6">
-            <div class="h-64 md:h-48 flex flex-col justify-center items-center">
-                <p id="quoteText" class="serif text-4xl md:text-6xl italic gold-text mb-6 transition-all duration-1000 opacity-100">"Kitabein bolti hain, bas sunne wala chahiye."</p>
+            <div class="min-h-[12rem] md:min-h-[12rem] py-4 flex flex-col justify-center items-center">
+                <p id="quoteText" class="serif text-2xl sm:text-4xl md:text-6xl italic gold-text mb-6 transition-all duration-1000 opacity-100">"Kitabein bolti hain, bas sunne wala chahiye."</p>
                 <p id="quoteAuthor" class="text-[10px] tracking-[0.6em] uppercase opacity-40">Sukoon-e-Dil ki Talash</p>
             </div>
         </div>

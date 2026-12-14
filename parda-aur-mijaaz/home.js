@@ -211,6 +211,7 @@ function promptNovelUnlock(targetHref) {
                 inputVal.toLowerCase() ===
                 SECRET_NOVEL_PASSWORD.toLowerCase()
             ) {
+                localStorage.setItem("novel_unlocked", "true");
 
                 const pendingUrl =
                     lockModal.getAttribute("data-pending-url");
