@@ -3,20 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 11 — Hadees Aur Mohobbat | Parda Aur Mijaz</title>
-    
-    <!-- OpenGraph & Social Media Tags -->
+    <title>Chapter 11 — Parda Aur Mijaaz</title>
+
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Chapter 11: Hadees Aur Mohobbat — Parda Aur Mijaz">
-    <meta property="og:description" content="Read Chapter 11 (Hadees Aur Mohobbat) of Parda Aur Mijaz by Mohammad. An Urdu novel of quiet grace and unspoken emotions.">
+    <meta property="og:title" content="Chapter 11 — Parda Aur Mijaaz">
+    <meta property="og:description" content="Read Chapter 11 of Parda Aur Mijaaz by Mohammad on Dastaan.">
     <meta property="og:image" content="cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../theme.css?v=2">
-    <link rel="stylesheet" href="chapter.css?v=3">
+    <link rel="stylesheet" href="chapter.css?v=4">
+    <style>
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+        html { background: #0c0907; }
+        html[data-theme="cream"] { background: #f8f4ee; }
+    </style>
     <script>
         (function() {
             var t = localStorage.getItem("selectedTheme") || localStorage.getItem("parda_theme") || "dark";
@@ -29,13 +35,9 @@
 
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-outline" id="cursorOutline"></div>
+    <div class="progress-bar" id="progress-bar"></div>
 
-    <!-- TOP READING PROGRESS BAR -->
-    <div class="progress-container">
-        <div class="progress-bar" id="progress-bar"></div>
-    </div>
-
-    <!-- SITE HEADER (matches Dastaan) -->
+    <!-- UNIFIED DASTAAN HEADER -->
     <header class="site-header dastaan-nav">
         <a href="home.html" class="dn-logo">Parda Aur Mijaaz</a>
         <div class="dn-right">
@@ -73,37 +75,28 @@
         </div>
     </aside>
 
-    <!-- OVERLAY -->
     <div class="settings-overlay" id="settingsOverlay"></div>
 
-    <!-- MAIN CONTENT & SIDEBAR WRAPPER -->
+    <!-- CENTERED BOOK READING CANVAS -->
     <div class="chapter-wrapper">
         <main class="chapter-main-content">
             <div class="chapter-header">
-                <span class="chapter-badge">Chapter 11</span>
-                <h1 class="chapter-title">Hadees Aur Mohobbat</h1>
+                <span class="chapter-badge">Parda Aur Mijaaz</span>
+                <h1 class="chapter-title">Chapter 11</h1>
                 <div class="chapter-meta">
                     <span id="read-time">Calculating...</span>
                     <span id="word-count">Calculating...</span>
+                    <button type="button" class="focus-toggle-btn" id="focusModeBtn">👁️ Focus</button>
                 </div>
             </div>
 
-            <!-- TOP PART SWITCHER TABS -->
-<div class="part-tabs-container">
+            <div class="part-tabs-container">
     <button class="part-tab active" onclick="switchPart(1)">Part 1</button><button class="part-tab" onclick="switchPart(2)">Part 2</button><button class="part-tab" onclick="switchPart(3)">Part 3</button><button class="part-tab" onclick="switchPart(4)">Part 4</button>
 </div>
 
-            <!-- STORY BODY CONTENT -->
             <article class="story-body">
 <div id="part-1" class="part-content active" style="display: block;">
 <p class="drop-cap">Shaam dhal rahi thi.</p>
-<figure class="novel-emotion-card">
-    <div class="novel-emotion-card-wrapper">
-        <img src="super40.jpg" alt="✦ Pareshaan Dil ✦" loading="lazy">
-        <div class="novel-emotion-card-overlay"></div>
-        <div class="novel-emotion-card-caption">✦ Pareshaan Dil ✦</div>
-    </div>
-</figure>
 <p>Samandar ki lehrein aahista aahista kinare se takra rahi thi.</p>
 <p>Hawa mein ek ajeeb sa sukoon tha.</p>
 <p>Aas paas koi nahi tha...</p>
@@ -214,13 +207,6 @@
 
 <div id="part-2" class="part-content" style="display: none;">
 <p>"Hazrat Ayesha رضي الله عنها farmati hain..."</p>
-<figure class="novel-emotion-card">
-    <div class="novel-emotion-card-wrapper">
-        <img src="super41.jpg" alt="✦ Sabr Ka Imtihaan ✦" loading="lazy">
-        <div class="novel-emotion-card-overlay"></div>
-        <div class="novel-emotion-card-caption">✦ Sabr Ka Imtihaan ✦</div>
-    </div>
-</figure>
 <p>"Us daud mein main jeet gayi."</p>
 <p>Masjid mein halki si muskurahat phail gayi.</p>
 <p>Hazrat bhi muskuraye.</p>
@@ -331,13 +317,6 @@
 
 <div id="part-3" class="part-content" style="display: none;">
 <p>"Jisme Allah ki raza ho."</p>
-<figure class="novel-emotion-card">
-    <div class="novel-emotion-card-wrapper">
-        <img src="super42.jpg" alt="✦ Islamic Archway ✦" loading="lazy">
-        <div class="novel-emotion-card-overlay"></div>
-        <div class="novel-emotion-card-caption">✦ Islamic Archway ✦</div>
-    </div>
-</figure>
 <p>"Jisme gunah ki milawat na ho."</p>
 <p>Hazrat ne apni ungli uthate hue farmaya,</p>
 <p>"Yaad rakhiye..."</p>
@@ -448,13 +427,6 @@
 
 <div id="part-4" class="part-content" style="display: none;">
 <p>Calls...</p>
-<figure class="novel-emotion-card">
-    <div class="novel-emotion-card-wrapper">
-        <img src="super43.jpg" alt="✦ Midnight Stars ✦" loading="lazy">
-        <div class="novel-emotion-card-overlay"></div>
-        <div class="novel-emotion-card-caption">✦ Midnight Stars ✦</div>
-    </div>
-</figure>
 <p>Aur beech beech mein roz ki halki phulki guftagu.</p>
 <p>Kuch der baad...</p>
 <p>Aamina apni desk se uthi aur Fahad ke paas aayi.</p>
@@ -562,70 +534,78 @@
 </div>
             </article>
 
-            <!-- BOTTOM PART SWITCHER TABS -->
-<div class="part-tabs-container bottom-part-tabs">
+            <div class="part-tabs-container bottom-part-tabs">
     <button class="part-tab active" onclick="switchPart(1)">Part 1</button><button class="part-tab" onclick="switchPart(2)">Part 2</button><button class="part-tab" onclick="switchPart(3)">Part 3</button><button class="part-tab" onclick="switchPart(4)">Part 4</button>
 </div>
 
-            <!-- CHAPTER BOTTOM NAVIGATION -->
-            <div class="chapter-reactions-widget">
-    <div class="reaction-title">✦ Yeh Chapter Kaisa Laga? ✦</div>
-    <div class="reaction-subtitle">Apna Ehsaas Express Karein:</div>
-    <div class="reaction-btn-group">
-        <button class="reaction-btn" onclick="reactToChapter('dil', this)">❤️ Dil Chhu Gaya</button>
-        <button class="reaction-btn" onclick="reactToChapter('haya', this)">✨ Haya & Sabr</button>
-        <button class="reaction-btn" onclick="reactToChapter('khamoshi', this)">🌧️ Deep Khamoshi</button>
-    </div>
-</div>
             <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
-            <nav class="chapter-nav-footer">
-<a href="chapter10.html" class="chapter-nav-card prev">
-    <small>&larr; Previous Chapter 10</small>
-    <strong>Dil Ke Sawalon Ka Aagaz</strong>
+
+            <nav class="chapter-nav-footer" aria-label="Chapter navigation">
+                <a href="chapter10.html" class="chapter-nav-card prev">
+    <small>&larr; Previous</small>
+    <strong>Chapter 10</strong>
 </a>
-<a href="chapter12.html" class="chapter-nav-card next">
-    <small>Next Chapter 12 &rarr;</small>
-    <strong>Khamosh Fasla</strong>
+                <a href="chapter12.html" class="chapter-nav-card next">
+    <small>Next &rarr;</small>
+    <strong>Chapter 12</strong>
 </a>
             </nav>
         </main>
-
-        <aside class="chapter-sidebar">
-            <div class="sticky-sidebar-card">
-                <div class="sidebar-quote-box">
-                    "Har kehani parde ke peeche se shuru hoti hai... Har khamoshi ke peeche ek gehra mizaj hota hai."
-                </div>
-
-                <div>
-                    <div class="sidebar-widget-title">Reading Progress</div>
-                    <div style="font-size: 2rem; font-family:'Cormorant Garamond', serif; color: var(--accent-gold);" id="sidebar-scroll-percent">0%</div>
-                </div>
-
-                <div>
-                    <div class="sidebar-widget-title">Character Mentions</div>
-                    <div class="stats-grid">
-                        <div class="stat-box">
-                            <span class="stat-num" id="fahad-mentions">0</span>
-                            <span class="stat-lbl">Fahad</span>
-                        </div>
-                        <div class="stat-box">
-                            <span class="stat-num" id="aamina-mentions">0</span>
-                            <span class="stat-lbl">Aamina</span>
-                        </div>
-                    </div>
-                </div>
-
-                <button id="backToTopBtn" class="back-to-top-btn" onclick="scrollToTop()">&uarr; Top</button>
-            </div>
-        </aside>
     </div>
 
-    <script src="chapter.js?v=2"></script>
+    <!-- FULL-WIDTH 3-COLUMN DASTAAN FOOTER -->
+    <footer class="dastaan-footer">
+        <div class="dastaan-footer-grid">
+            <div>
+                <h4 class="footer-title">Parda Aur Mijaaz</h4>
+                <p class="footer-desc">A spiritual and social Urdu novel by Mohammad, exploring inner modesty, quiet strength, and the values that define a soul.</p>
+            </div>
+            <div>
+                <h4 class="footer-col-title">Quick Navigation</h4>
+                <ul class="footer-nav">
+                    <li><a href="../allnovel.html">Dastaan Library</a></li>
+                    <li><a href="home.html#about">Story</a></li>
+                    <li><a href="home.html#characters">Characters</a></li>
+                    <li><a href="home.html#author">Author</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-col-title">Connect</h4>
+                <div class="footer-connect">
+                    <a href="#" class="footer-contact" onclick="openContact(event)">Contact Us</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Parda Aur Mijaaz · Dastaan Sukoon-e-Dil.</div>
+    </footer>
+
+    <!-- CONTACT MODAL -->
+    <div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="contactTitle">Get In Touch</h3>
+                <button type="button" class="settings-close" id="closeContact" onclick="closeAllDrawers()" aria-label="Close contact form">✕</button>
+            </div>
+            <form id="contactForm" class="contact-form">
+                <input type="hidden" name="access_key" value="78b08615-65ca-4c89-a320-b21b236bba26">
+                <input type="hidden" name="subject" value="New Message from Parda Aur Mijaaz (Contact Us)">
+                <input type="text" id="contactName" name="name" placeholder="Your Name" required>
+                <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
+                <textarea id="contactMessage" name="message" rows="4" placeholder="Your Message or Query..." required></textarea>
+                <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+                <button type="submit" class="primary-button" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <button type="button" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="chapter.js?v=3"></script>
     <script src="../theme.js"></script>
     <script>
         if (localStorage.getItem("novel_unlocked") === "true") {
             localStorage.setItem("last_read_chapter", "chapter11.html");
-            localStorage.setItem("last_read_title", "Chapter 11 — Hadees Aur Mohobbat");
+            localStorage.setItem("last_read_title", "Chapter 11");
         }
     </script>
 </body>
