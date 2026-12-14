@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../theme.css?v=2">
-    <link rel="stylesheet" href="chapter.css?v=4">
+    <link rel="stylesheet" href="chapter.css?v=5">
     <style>
         @view-transition { navigation: auto; }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
@@ -77,24 +77,25 @@
 
     <div class="settings-overlay" id="settingsOverlay"></div>
 
-    <!-- CENTERED BOOK READING CANVAS -->
+    <!-- FULL-WIDTH DASTAAN 2-COLUMN READING CANVAS -->
     <div class="chapter-wrapper">
         <main class="chapter-main-content">
-            <div class="chapter-header">
-                <span class="chapter-badge">Parda Aur Mijaaz</span>
-                <h1 class="chapter-title">Chapter 1</h1>
-                <div class="chapter-meta">
-                    <span id="read-time">Calculating...</span>
-                    <span id="word-count">Calculating...</span>
-                    <button type="button" class="focus-toggle-btn" id="focusModeBtn">👁️ Focus</button>
+            <div class="chapter-sheet">
+                <div class="chapter-header">
+                    <span class="chapter-badge">Parda Aur Mijaaz</span>
+                    <h1 class="chapter-title">Chapter 1</h1>
+                    <div class="chapter-meta">
+                        <span id="read-time">Calculating...</span>
+                        <span id="word-count">Calculating...</span>
+                        <button type="button" class="focus-toggle-btn" id="focusModeBtn">👁️ Focus</button>
+                    </div>
                 </div>
-            </div>
 
-            <div class="part-tabs-container">
+                <div class="part-tabs-container">
     <button class="part-tab active" onclick="switchPart(1)">Part 1</button><button class="part-tab" onclick="switchPart(2)">Part 2</button><button class="part-tab" onclick="switchPart(3)">Part 3</button>
 </div>
 
-            <article class="story-body">
+                <article class="story-body">
 <div id="part-1" class="part-content active" style="display: block;">
 <p class="drop-cap">"Har mohabbat mulaqaat se shuru nahi hoti... Kuch mohabbatein Allah ek khwaab ke zariye dil mein utaar deta hai."</p>
 <p>Us raat shehar mein kuch bhi alag nahi tha.</p>
@@ -356,23 +357,57 @@
 </div>
             </article>
 
-            <div class="part-tabs-container bottom-part-tabs">
+                <div class="part-tabs-container bottom-part-tabs">
     <button class="part-tab active" onclick="switchPart(1)">Part 1</button><button class="part-tab" onclick="switchPart(2)">Part 2</button><button class="part-tab" onclick="switchPart(3)">Part 3</button>
 </div>
 
-            <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+                <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+            </div>
 
-            <nav class="chapter-nav-footer" aria-label="Chapter navigation">
-                <a href="home.html" class="chapter-nav-card prev">
-    <small>&larr; Novel Overview</small>
-    <strong>Back to Home</strong>
-</a>
-                <a href="chapter2.html" class="chapter-nav-card next">
-    <small>Next &rarr;</small>
-    <strong>Chapter 2</strong>
-</a>
-            </nav>
+            <!-- DASTAAN UP-NEXT CONTINUE BANNER -->
+            <section class="chapter-next-banner" aria-label="Continue reading">
+                <div>
+                    <span class="next-kicker">End of Chapter 1 · Up Next</span>
+                    <h2>Chapter 2</h2>
+                </div>
+                <div class="next-actions">
+                    <a href="home.html" class="secondary-button">← Overview</a>
+                    <a href="chapter2.html" class="primary-button">Continue to Chapter 2 <span class="arrow">→</span></a>
+                </div>
+            </section>
         </main>
+
+        <!-- STICKY DASTAAN READER COMPANION -->
+        <aside class="reader-companion" aria-label="Reading Companion">
+            <div class="companion-card">
+                <span class="companion-kicker">Reading Progress</span>
+                <div class="companion-progress-row">
+                    <span class="companion-pct" id="companion-pct">0%</span>
+                    <span class="companion-stats" id="companion-stats">Chapter 1</span>
+                </div>
+                <div class="companion-bar-bg">
+                    <div class="companion-bar-fill" id="companion-bar-fill"></div>
+                </div>
+            </div>
+
+            <div class="companion-card">
+                <span class="companion-kicker">Chapter Parts</span>
+                <div class="companion-parts">
+                    <button type="button" class="companion-part-btn active" onclick="switchPart(1)">Part 1</button>
+                    <button type="button" class="companion-part-btn" onclick="switchPart(2)">Part 2</button>
+                    <button type="button" class="companion-part-btn" onclick="switchPart(3)">Part 3</button>
+                </div>
+            </div>
+
+            <div class="companion-card">
+                <span class="companion-kicker">Reader Controls</span>
+                <div class="companion-tools">
+                    <button type="button" class="companion-tool-btn" id="companionFocusBtn">👁️ Focus Mode</button>
+                    <button type="button" class="companion-tool-btn" onclick="openChapters(event)">☰ Chapters Index</button>
+                    <button type="button" class="companion-tool-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to Top</button>
+                </div>
+            </div>
+        </aside>
     </div>
 
     <!-- FULL-WIDTH 3-COLUMN DASTAAN FOOTER -->
@@ -422,7 +457,7 @@
 
     <button type="button" id="backToTop" aria-label="Back to top">↑</button>
 
-    <script src="chapter.js?v=3"></script>
+    <script src="chapter.js?v=4"></script>
     <script src="../theme.js"></script>
     <script>
         localStorage.setItem("last_read_chapter", "chapter1.html");

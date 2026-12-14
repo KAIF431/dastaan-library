@@ -77,10 +77,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const activePart = document.querySelector('.part-content.active') || document.querySelector('.story-body');
         const activeText = activePart ? (activePart.innerText || activePart.textContent || "") : "";
         const words = activeText.trim().split(/\s+/).filter(w => w.length > 0).length;
+        const mins = Math.ceil(words / 150) || 1;
         const wordCountEl = document.getElementById('word-count');
         const readTimeEl = document.getElementById('read-time');
+        const compStatsEl = document.getElementById('companion-stats');
         if (wordCountEl) wordCountEl.innerText = `${words} Words`;
-        if (readTimeEl) readTimeEl.innerText = `${Math.ceil(words / 150) || 1} Min Read`;
+        if (readTimeEl) readTimeEl.innerText = `${mins} Min Read`;
+        if (compStatsEl) compStatsEl.innerText = `${mins} min · ${words} words`;
     };
     window.updateChapterStats();
 
@@ -154,12 +157,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // 6. Scroll progress bar & Back-to-Top button
     const progressBar = document.getElementById('progress-bar');
     const backToTop = document.getElementById('backToTop');
+    const compPct = document.getElementById('companion-pct');
+    const compBar = document.getElementById('companion-bar-fill');
 
     function updateScrollUI() {
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
         const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        const rounded = Math.round(pct);
         if (progressBar) progressBar.style.width = `${pct}%`;
+        if (compPct) compPct.textContent = `${rounded}%`;
+        if (compBar) compBar.style.width = `${pct}%`;
         if (backToTop) backToTop.classList.toggle('show', scrollTop > 400);
     }
     window.addEventListener('scroll', updateScrollUI, { passive: true });
@@ -168,16 +176,20 @@ document.addEventListener('DOMContentLoaded', () => {
         backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     }
 
-    // 7. Focus Mode toggle
-    const focusBtn = document.getElementById('focusModeBtn');
-    if (focusBtn) {
-        focusBtn.addEventListener('click', () => {
-            document.body.classList.toggle('focus-mode');
-            const on = document.body.classList.contains('focus-mode');
-            focusBtn.classList.toggle('active', on);
-            focusBtn.textContent = on ? '✨ Exit Focus' : '👁️ Focus';
+    // 7. Focus Mode toggle (header + companion sync)
+    function toggleFocusMode() {
+        document.body.classList.toggle('focus-mode');
+        const on = document.body.classList.contains('focus-mode');
+        document.querySelectorAll('#focusModeBtn, #companionFocusBtn').forEach(btn => {
+            btn.classList.toggle('active', on);
+            btn.textContent = on ? '✨ Exit Focus' : '👁️ Focus Mode';
         });
+        const inlineBtn = document.getElementById('focusModeBtn');
+        if (inlineBtn) inlineBtn.textContent = on ? '✨ Exit Focus' : '👁️ Focus';
     }
+    document.querySelectorAll('#focusModeBtn, #companionFocusBtn').forEach(btn => {
+        btn.addEventListener('click', toggleFocusMode);
+    });
 
     // 8. Auto-bookmark, read badges & Part restore
     const currentChapterKey = "bookmark_" + window.location.pathname;
@@ -302,6 +314,10 @@ function switchPart(partNumber, scrollToStart = true) {
     allTabs.forEach(tab => {
         const match = tab.getAttribute('onclick') && tab.getAttribute('onclick').includes(`(${partNumber})`);
         tab.classList.toggle('active', !!match);
+    });
+    document.querySelectorAll('.companion-part-btn').forEach(btn => {
+        const match = btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(`(${partNumber})`);
+        btn.classList.toggle('active', !!match);
     });
 
     localStorage.setItem("activePart_" + window.location.pathname, partNumber);

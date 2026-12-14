@@ -110,14 +110,98 @@ body.cursor-ready .cursor-dot, body.cursor-ready .cursor-outline { opacity: 1; }
 .dn-link:hover, .dn-link:focus-visible, .dn-link.active { color: var(--accent-gold); opacity: 1; outline: none; }
 .dn-back { padding-right: 20px; border-right: 1px solid var(--border-color); }
 
-/* CENTERED LUXURY BOOK READING LAYOUT */
+/* FULL-WIDTH DASTAAN 2-COLUMN READING CANVAS (matches home.html & allnovel.html 1280px grid) */
 .chapter-wrapper {
-    max-width: 780px;
-    margin: 2.5rem auto 4rem;
+    width: 100%;
+    max-width: 1280px;
+    margin: 1.5rem auto 4rem;
     padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2.25rem;
+    align-items: start;
 }
 
 .chapter-main-content { min-width: 0; }
+
+.chapter-sheet {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 3rem 3.5rem;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+body[data-theme="cream"] .chapter-sheet {
+    box-shadow: 0 16px 46px rgba(150, 112, 28, 0.1);
+}
+
+.story-body { max-width: 72ch; }
+
+/* STICKY DASTAAN READER COMPANION SIDEBAR */
+.reader-companion {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    animation: chapterFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    transition: opacity 0.35s ease;
+}
+.companion-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 1.5rem;
+    backdrop-filter: blur(16px);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+.companion-card:hover { border-color: rgba(226, 184, 87, 0.45); }
+.companion-kicker {
+    display: block; font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 0.65rem;
+}
+.companion-progress-row {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem;
+}
+.companion-pct {
+    font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 2rem; line-height: 1; color: var(--accent-gold);
+}
+.companion-stats {
+    font-family: 'Montserrat', sans-serif; font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em;
+}
+.companion-bar-bg {
+    width: 100%; height: 5px; border-radius: 999px; background: rgba(197, 160, 89, 0.16); overflow: hidden;
+}
+.companion-bar-fill {
+    height: 100%; width: 0%; background: var(--accent-gold); border-radius: 999px; transition: width 0.15s ease-out;
+}
+.companion-parts {
+    display: flex; flex-direction: column; gap: 6px;
+}
+.companion-part-btn {
+    width: 100%; text-align: left; padding: 9px 14px; border-radius: 12px;
+    background: transparent; border: 1px solid var(--border-color);
+    color: var(--text-muted); font-family: 'Montserrat', sans-serif; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.25s ease;
+}
+.companion-part-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+.companion-part-btn.active {
+    background: var(--accent-gold); color: var(--btn-text); border-color: var(--accent-gold);
+}
+.companion-tools { display: flex; flex-direction: column; gap: 8px; }
+.companion-tool-btn {
+    width: 100%; padding: 10px 14px; border-radius: 12px;
+    background: rgba(226, 184, 87, 0.06); border: 1px solid var(--border-color);
+    color: var(--text-primary); font-family: 'Montserrat', sans-serif; font-size: 10px;
+    font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.25s ease;
+}
+.companion-tool-btn:hover, .companion-tool-btn.active {
+    background: var(--accent-gold); color: var(--btn-text); border-color: var(--accent-gold);
+}
 
 /* ENTRANCE & SCROLL ANIMATIONS */
 @keyframes chapterFadeUp {
@@ -237,50 +321,67 @@ body.cursor-ready .cursor-dot, body.cursor-ready .cursor-outline { opacity: 1; }
 .char-popover h4 { color: var(--accent-gold); font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 1.2rem; margin-bottom: 4px; }
 .char-popover p { color: var(--text-primary); font-family: 'Inter', sans-serif; font-size: 0.82rem; line-height: 1.45; margin: 0; }
 
-/* FOCUS MODE (dims header & tabs while reading) */
+/* FOCUS MODE (dims header, tabs & companion while reading) */
 body.focus-mode .site-header.dastaan-nav,
 body.focus-mode .part-tabs-container,
-body.focus-mode .chapter-header {
+body.focus-mode .chapter-header,
+body.focus-mode .reader-companion {
     opacity: 0.22;
 }
 body.focus-mode .site-header.dastaan-nav:hover,
 body.focus-mode .part-tabs-container:hover,
-body.focus-mode .chapter-header:hover {
+body.focus-mode .chapter-header:hover,
+body.focus-mode .reader-companion:hover {
     opacity: 1;
 }
 
-/* SCENE BREAK & CHAPTER NAV CARDS */
+/* SCENE BREAK & UP-NEXT DASTAAN CONTINUE BANNER */
 .scene-break {
     text-align: center; font-family: 'Cormorant Garamond', serif;
     font-size: 1.3rem; color: var(--accent-gold); margin: 2.8rem 0 2rem;
     letter-spacing: 0.8rem; opacity: 0.8; user-select: none;
 }
 
-.chapter-nav-footer {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
-    margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);
+.chapter-next-banner {
+    margin-top: 2rem;
+    padding: 2.2rem 2.5rem;
+    border-radius: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center; gap: 1.8rem; flex-wrap: wrap;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
-.chapter-nav-card {
-    background: var(--bg-card); border: 1px solid var(--border-color);
-    border-radius: 18px; padding: 1.5rem 1.8rem;
-    text-decoration: none; color: var(--text-primary);
-    display: flex; flex-direction: column; gap: 0.35rem;
-    transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.35s ease, transform 0.3s ease;
+.chapter-next-banner:hover {
+    border-color: rgba(226, 184, 87, 0.55);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28), 0 0 28px var(--accent-glow);
 }
-.chapter-nav-card:hover {
-    background: var(--bg-card-hover); border-color: var(--accent-gold);
-    transform: translateY(-2px); box-shadow: 0 14px 36px var(--accent-glow);
+.next-kicker {
+    display: block; font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 0.35rem;
 }
-.chapter-nav-card.next { text-align: right; }
-.chapter-nav-card.prev { text-align: left; }
-.chapter-nav-card small {
-    font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
-    letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent-gold);
-}
-.chapter-nav-card strong {
+.chapter-next-banner h2 {
     font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 400;
-    font-size: 1.45rem; color: var(--text-primary);
+    font-size: clamp(1.75rem, 3vw, 2.3rem); color: var(--text-primary); line-height: 1.15;
 }
+.next-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem;
+}
+.primary-button .arrow { display: inline-block; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.primary-button:hover .arrow { transform: translateX(4px); }
+.secondary-button {
+    position: relative; overflow: hidden; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; border: 1px solid var(--accent-gold); color: var(--accent-gold);
+    padding: 0.85rem 1.8rem; text-decoration: none; cursor: pointer; border-radius: 999px;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.secondary-button::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--accent-gold); transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1); z-index: -1;
+}
+.secondary-button:hover::before { left: 0; }
+.secondary-button:hover { color: var(--btn-text); transform: translateY(-2px); box-shadow: 0 8px 24px var(--accent-glow); }
 
 /* FLOATING BACK TO TOP */
 #backToTop {
@@ -547,6 +648,12 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .novel-lock-btn { background: var(--accent-gold) !important; color: var(--btn-text) !important; }
 
 /* RESPONSIVE */
+@media (max-width: 1024px) {
+    .chapter-wrapper { grid-template-columns: 1fr; gap: 1.8rem; }
+    .reader-companion { display: none; }
+    .chapter-sheet { padding: 2.4rem 2rem; }
+    .story-body { max-width: none; }
+}
 @media (max-width: 960px) {
     .site-header.dastaan-nav { padding: 16px 22px; gap: 16px; }
     .dn-logo { font-size: 24px; }
@@ -556,12 +663,15 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 @media (max-width: 640px) {
     .site-header.dastaan-nav { flex-wrap: wrap; padding: 14px 16px; gap: 10px; }
     .dn-logo { font-size: 22px; }
-    .dn-right, .dn-actions { gap: 12px; }
+    .dn-right { flex-wrap: wrap; justify-content: flex-end; gap: 10px 12px; }
+    .dn-actions { gap: 12px; }
     .dn-link { font-size: 9px; letter-spacing: 0.2em; }
     .dn-back { padding-right: 10px; }
-    .chapter-wrapper { margin: 1.8rem auto 3rem; padding: 0 1.15rem; }
-    .chapter-nav-footer { grid-template-columns: 1fr; gap: 12px; }
-    .chapter-nav-card.next { text-align: left; }
+    .chapter-wrapper { margin: 1.2rem auto 2.5rem; padding: 0 0.9rem; }
+    .chapter-sheet { padding: 1.6rem 1.2rem; border-radius: 18px; }
+    .chapter-next-banner { padding: 1.6rem 1.35rem; border-radius: 18px; }
+    .next-actions { width: 100%; flex-direction: column; align-items: stretch; }
+    .next-actions .primary-button, .next-actions .secondary-button { width: 100%; text-align: center; }
     .focus-toggle-btn { margin-left: 0; }
     .chapter-drawer { top: 10px; bottom: 10px; left: 10px; right: 10px; width: auto; max-width: none; border-radius: 20px; }
     #backToTop { right: 18px; bottom: 18px; width: 42px; height: 42px; }
