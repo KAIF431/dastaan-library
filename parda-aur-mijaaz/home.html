@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parda Aur Mijaaz — Literary Experience</title>
+
+    <!-- OpenGraph & Social Media Sharing Preview Cards -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Parda Aur Mijaaz — Literary Experience">
+    <meta property="og:description" content="A rich Urdu digital novel unraveling the deep mysteries of human temperament, quiet grace, and unspoken emotions. Written by Mohammad.">
+    <meta property="og:image" content="https://kaif431.github.io/dastaan-library/parda-aur-mijaaz/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../theme.css">
+    <link rel="stylesheet" href="home.css?v=3">
+    <style>
+        /* Same smooth fade as the Dastaan library pages (same site, so the browser crossfades between them) */
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+        ::view-transition-group(novel-cover) { animation-duration: 0.6s; animation-timing-function: ease; }
+        html { background: #0c0907; }
+        html[data-theme="cream"] { background: #f8f4ee; }
+    </style>
+    <script>
+        (function() {
+            var t = localStorage.getItem("selectedTheme") || localStorage.getItem("parda_theme") || "dark";
+            document.documentElement.setAttribute("data-theme", t === "cream" ? "cream" : "dark");
+            document.documentElement.setAttribute("data-font", "literata");
+        })();
+    </script>
+</head>
+
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-outline" id="cursorOutline"></div>
+
+<header class="site-header dastaan-nav">
+    <a href="home.html" class="dn-logo">Parda Aur Mijaaz</a>
+
+    <div class="dn-right">
+        <a href="../allnovel.html" class="dn-link dn-back">← Dastaan</a>
+        <nav class="dn-links" aria-label="Sections">
+            <a href="#about" class="dn-link">Story</a>
+            <a href="#characters" class="dn-link">Characters</a>
+            <a href="#author" class="dn-link">Author</a>
+        </nav>
+        <div class="dn-actions">
+            <button type="button" class="dn-link" id="chaptersButton" onclick="openChapters(event)">Chapters</button>
+            <button type="button" class="dn-link" id="pardaHeaderSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">⚙️ Settings</button>
+        </div>
+    </div>
+</header>
+
+<main class="dastaan-page-shell">
+    <!-- HERO SECTION -->
+    <section class="home-hero" id="home">
+        <div class="hero-grid-container">
+            <!-- Visual Book Cover Showcase (left side, matching Dastaan Masterpiece Showcase) -->
+            <div class="hero-visual-card">
+                <img src="cover.jpg" alt="Parda Aur Mijaaz Novel Cover" style="view-transition-name: novel-cover;">
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span> AN URDU NOVEL BY MOHAMMAD · 2026
+                </div>
+
+                <h1>Parda <em>Aur Mijaaz</em></h1>
+
+                <div class="hero-divider"></div>
+
+                <p class="hero-urdu">
+                    پردہ اس کا لباس نہیں،<br>پردہ اس کا مزاج ہے
+                </p>
+
+                <p class="hero-description">
+                    A rich literary journey unraveling the deep mysteries of human temperament, quiet grace, and unspoken emotions.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="chapter1.html" class="primary-button" id="mainReadBtn">
+                        Begin Reading <span class="arrow">→</span>
+                    </a>
+                    <button type="button" class="secondary-button" id="exploreIndexBtn" onclick="openChapters(event)">
+                        Explore Index (12 Chapters)
+                    </button>
+                </div>
+
+                <!-- Dynamic Last Read Resume Bar -->
+                <div class="resume-reading-bar" id="resumeBar" style="display: none;">
+                    <span>🔖 Continue from where you left:</span>
+                    <a href="chapter1.html" id="resumeLink">Chapter 01</a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <small>AUTHOR</small>
+                        <strong>Mohammad</strong>
+                    </div>
+                    <div class="meta-item">
+                        <small>PUBLISHED</small>
+                        <strong>2026</strong>
+                    </div>
+                    <div class="meta-item">
+                        <small>STATUS</small>
+                        <strong>Complete (12 Chapters)</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE CORE STORY (Open Full-Screen Dastaan Section) -->
+    <section class="content-section open-section" id="about">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>The Core Story</h2>
+                <p class="section-sub">Beneath the Veil of Silence</p>
+            </div>
+            <span class="section-kicker">01 · Synopsis</span>
+        </div>
+
+        <div class="synopsis-grid">
+            <div class="synopsis-badge">01</div>
+            <div class="synopsis-text">
+                <p>
+                    “Parda Aur Mijaaz” is a profound exploration of unspoken devotion, quiet dignity, boundaries, and the values that shape a person from within. It is a story where silence speaks louder than words, where modesty is not merely something worn, but something deeply lived.
+                </p>
+                <p>
+                    At its heart are <span class="vocab-word" data-meaning="Modesty / Dignity (حیا)">Haya</span> and <span class="vocab-word" data-meaning="Temperament / Disposition (مزاج)">Mijaaz</span> — two concepts that reveal the difference between what the world sees and what the soul carries within. Haya is more than modesty; it is the quiet awareness of one's worth, boundaries, and presence. Mijaaz is more than temperament; it is the character reflected in one's choices, silence, patience, and principles.
+                </p>
+                <p class="urdu-quote-inline">
+                    ہر ملاقات ایک سوال ہے، ہر خاموشی ایک جواب، اور ہر پردہ اپنے پیچھے ایک الگ دنیا رکھتا ہے۔
+                </p>
+                <p>
+                    Every meeting leaves behind a question.
+                    Every silence carries an answer.
+                    And every veil hides a world that not everyone is meant to see.
+                </p>
+                <p>
+                    Because sometimes, the deepest stories are not told through words. They exist in lowered gazes, unspoken feelings, restrained emotions, and the courage to remain true to one's values when no one is watching.
+                </p>
+                <p>
+                    Parda Aur Mijaaz is not simply about what is hidden from the world. It is about discovering what lies beneath the silence — the emotions, principles, devotion, and strength that quietly define a person.
+                </p>
+            </div>
+        </div>
+
+        <!-- Novel Progress Bar -->
+        <div class="progress-box">
+            <div class="progress-info">
+                <span>Novel Completion Status</span>
+                <strong>100% Complete (All 12 Chapters Available)</strong>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: 100%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHARACTERS & SOULS (Adjusted Dastaan Cards) -->
+    <section class="content-section open-section" id="characters">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>Characters &amp; Souls</h2>
+                <p class="section-sub">Protagonists &amp; unspoken dynamics</p>
+            </div>
+            <span class="section-kicker">02 · Profiles</span>
+        </div>
+
+        <div class="character-grid">
+            <article class="character-card dastaan-card">
+                <div class="character-card-header">
+                    <div class="character-monogram">F</div>
+                    <span class="character-role">Protagonist · 01</span>
+                </div>
+                <h3>Fahad</h3>
+                <p>Fahad is a simple, mature and family-oriented young man. He is calm and responsible, but becomes playful and carefree around his close friends, especially Qasim. He is connected to his faith and values prayer, respect, modesty and family. He is not someone who easily gets attracted by looks; he believes in controlling his emotions and keeping things within halal boundaries. Deep down, he is sensitive and thoughtful, but he takes time to understand his own feelings.</p>
+            </article>
+
+            <article class="character-card dastaan-card">
+                <div class="character-card-header">
+                    <div class="character-monogram">A</div>
+                    <span class="character-role">Protagonist · 02</span>
+                </div>
+                <h3>Aamina</h3>
+                <p>Aamina is a modest, reserved and dignified girl. She observes hijab and niqab and keeps a respectful distance from unnecessary attention. Her personality reflects haya, adab and devotion to her faith. She is quiet but carries a strong sense of self-respect. Fahad has never seen her face, yet her modesty and the way she carries herself slowly leave an impression on his heart. Her character is defined more by her values than her appearance.</p>
+            </article>
+        </div>
+
+        <!-- Character Relationship Map -->
+        <div class="rel-map-wrapper">
+            <h3>Character Relationship Web</h3>
+            <div class="rel-map">
+                <div class="rel-node">Fahad</div>
+                <div class="rel-line">
+                    <span>Unspoken Understanding &amp; Distance</span>
+                </div>
+                <div class="rel-node">Aamina</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT THE AUTHOR (Adjusted Dastaan Card) -->
+    <section class="content-section open-section" id="author">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>About The Author</h2>
+                <p class="section-sub">The mind behind the novel</p>
+            </div>
+            <span class="section-kicker">03 · Writer</span>
+        </div>
+
+        <div class="author-card-wrapper">
+            <div class="author-card dastaan-card">
+                <div class="author-badge" aria-hidden="true">M</div>
+
+                <div class="author-info">
+                    <h3>Mohammad</h3>
+                    <span class="author-tagline">Writer &amp; Storyteller</span>
+
+                    <div class="author-bio">
+                        <p>
+                            Mohammad is an imaginative and emotionally driven writer who finds stories in ordinary moments. His writing focuses on love, faith, family, friendship, modesty, and the emotions that quietly shape a person's life.
+                        </p>
+                        <p>
+                            He believes that the most beautiful stories are not always about extraordinary people, but about ordinary people experiencing extraordinary emotions. His imagination often explores the connection between love and spirituality, where feelings are not merely about attraction, but about respect, patience, and the search for something pure.
+                        </p>
+                        <p>
+                            Through his stories, Mohammad tries to turn simple moments into memories that stay with the reader long after the story ends.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MORE ON DASTAAN (No upcoming teaser) -->
+    <section class="content-section open-section more-dastaan-section">
+        <div class="more-dastaan-box">
+            <div>
+                <span class="section-kicker">Dastaan · Sukoon-e-Dil</span>
+                <h2>More on Dastaan</h2>
+                <p>Return to the main library to explore curated Urdu novels crafted for quiet reflection and timeless storytelling.</p>
+            </div>
+            <a href="../allnovel.html" class="secondary-button">← Back to Dastaan Library</a>
+        </div>
+    </section>
+</main>
+
+<!-- FULL-WIDTH SIGNATURE QUOTE BAND (Near Contact Us & Footer, Dastaan Style) -->
+<section class="quote-band">
+    <div class="quote-band-bg" aria-hidden="true"></div>
+    <div class="quote-band-inner">
+        <p class="quote-band-text">"Parda uska libaas nahi... mijaaz hai."</p>
+        <p class="quote-band-author">Parda Aur Mijaaz · Mohammad</p>
+    </div>
+</section>
+
+<!-- FULL-WIDTH DASTAAN-STYLE FOOTER -->
+<footer class="dastaan-footer">
+    <div class="dastaan-footer-grid">
+        <div>
+            <h4 class="footer-title">Parda Aur Mijaaz</h4>
+            <p class="footer-desc">A spiritual and social Urdu novel by Mohammad, exploring inner modesty, quiet strength, and the values that define a soul.</p>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Quick Navigation</h4>
+            <ul class="footer-nav">
+                <li><a href="../allnovel.html">Dastaan Library</a></li>
+                <li><a href="#about">Story</a></li>
+                <li><a href="#characters">Characters</a></li>
+                <li><a href="#author">Author</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Connect</h4>
+            <div class="footer-connect">
+                <a href="#" class="footer-contact" onclick="openContact(event)">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Parda Aur Mijaaz · Dastaan Sukoon-e-Dil.</div>
+</footer>
+
+<!-- ANIMATED FLOATING CHAPTERS SIDEBAR -->
+<aside class="chapter-drawer" id="chapterDrawer" aria-label="Chapters Index">
+    <div class="drawer-header">
+        <div>
+            <span class="drawer-kicker">Parda Aur Mijaaz</span>
+            <h3>Chapters Index</h3>
+        </div>
+        <button type="button" class="drawer-close" id="closeChapters" onclick="closeAllDrawers()" aria-label="Close chapters">✕</button>
+    </div>
+    <div class="drawer-content">
+        <a href="chapter1.html" class="chapter-link">
+            <span class="ch-num">01</span>
+            <span class="ch-label">Chapter 1</span>
+        </a>
+        <a href="chapter2.html" class="chapter-link">
+            <span class="ch-num">02</span>
+            <span class="ch-label">Chapter 2</span>
+        </a>
+        <a href="chapter3.html" class="chapter-link">
+            <span class="ch-num">03</span>
+            <span class="ch-label">Chapter 3</span>
+        </a>
+        <a href="chapter4.html" class="chapter-link">
+            <span class="ch-num">04</span>
+            <span class="ch-label">Chapter 4</span>
+        </a>
+        <a href="chapter5.html" class="chapter-link">
+            <span class="ch-num">05</span>
+            <span class="ch-label">Chapter 5</span>
+        </a>
+        <a href="chapter6.html" class="chapter-link">
+            <span class="ch-num">06</span>
+            <span class="ch-label">Chapter 6</span>
+        </a>
+        <a href="chapter7.html" class="chapter-link">
+            <span class="ch-num">07</span>
+            <span class="ch-label">Chapter 7</span>
+        </a>
+        <a href="chapter8.html" class="chapter-link">
+            <span class="ch-num">08</span>
+            <span class="ch-label">Chapter 8</span>
+        </a>
+        <a href="chapter9.html" class="chapter-link">
+            <span class="ch-num">09</span>
+            <span class="ch-label">Chapter 9</span>
+        </a>
+        <a href="chapter10.html" class="chapter-link">
+            <span class="ch-num">10</span>
+            <span class="ch-label">Chapter 10</span>
+        </a>
+        <a href="chapter11.html" class="chapter-link">
+            <span class="ch-num">11</span>
+            <span class="ch-label">Chapter 11</span>
+        </a>
+        <a href="chapter12.html" class="chapter-link">
+            <span class="ch-num">12</span>
+            <span class="ch-label">Chapter 12</span>
+        </a>
+    </div>
+</aside>
+
+<!-- CONTACT MODAL -->
+<div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="contactTitle">Get In Touch</h3>
+            <button type="button" class="settings-close" id="closeContact" onclick="closeAllDrawers()" aria-label="Close contact form">✕</button>
+        </div>
+        <form id="contactForm" class="contact-form">
+            <input type="hidden" name="access_key" value="78b08615-65ca-4c89-a320-b21b236bba26">
+            <input type="hidden" name="subject" value="New Message from Parda Aur Mijaaz (Contact Us)">
+            <input type="text" id="contactName" name="name" placeholder="Your Name" required>
+            <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Your Message or Query..." required></textarea>
+            <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="primary-button" style="width: 100%;">Send Message</button>
+        </form>
+    </div>
+</div>
+
+<div class="settings-overlay" id="settingsOverlay" onclick="closeAllDrawers()"></div>
+
+<script src="home.js?v=10.0"></script>
+<script src="../theme.js"></script>
+<script>
+    const dot = document.getElementById("cursorDot");
+    const outline = document.getElementById("cursorOutline");
+    if (dot && outline) {
+        window.addEventListener("mousemove", (e) => {
+            document.body.classList.add("cursor-ready");
+            dot.style.left = e.clientX + "px";
+            dot.style.top = e.clientY + "px";
+            outline.animate({ left: `${e.clientX}px`, top: `${e.clientY}px` }, { duration: 400, fill: "forwards" });
+        });
+    }
+
+    document.querySelectorAll('.dn-links a, .footer-nav a[href^="#"]').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            var targetId = this.getAttribute('href');
+            if (targetId && targetId.startsWith('#')) {
+                e.preventDefault();
+                var targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
