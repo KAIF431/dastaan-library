@@ -154,6 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 6. Scroll progress bar & Back-to-Top button
     const progressBar = document.getElementById('progress-bar');
+    const railFill = document.getElementById('railProgressFill');
+    const railPct = document.getElementById('railProgressPct');
     const backToTop = document.getElementById('backToTop');
 
     function updateScrollUI() {
@@ -161,6 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
         if (progressBar) progressBar.style.width = `${pct}%`;
+        if (railFill) railFill.style.width = `${pct}%`;
+        if (railPct) railPct.textContent = `${Math.round(pct)}%`;
         if (backToTop) backToTop.classList.toggle('show', scrollTop > 400);
     }
     window.addEventListener('scroll', updateScrollUI, { passive: true });
@@ -306,9 +310,9 @@ function switchPart(partNumber, scrollToStart = true) {
         tab.classList.toggle('active', !!match);
     });
 
-    const marginStatus = document.getElementById('marginPartStatus');
+    const marginStatus = document.getElementById('railPartLabel');
     if (marginStatus && totalParts > 0) {
-        marginStatus.textContent = `Reading · Part ${partNumber} of ${totalParts}`;
+        marginStatus.textContent = `Parts · ${partNumber} / ${totalParts}`;
     }
 
     const partContWrap = document.getElementById('partContinueWrap');
@@ -329,11 +333,11 @@ function switchPart(partNumber, scrollToStart = true) {
     if (typeof window.setupParagraphReveals === 'function') window.setupParagraphReveals();
 
     if (scrollToStart) {
-        const topTabs = document.querySelector('.part-tabs-container');
-        if (topTabs) {
+        const readerCol = document.querySelector('.chapter-reader-col') || document.querySelector('.story-body');
+        if (readerCol) {
             const nav = document.querySelector('.site-header');
-            const offset = (nav ? nav.offsetHeight : 70) + 18;
-            const y = topTabs.getBoundingClientRect().top + window.scrollY - offset;
+            const offset = (nav ? nav.offsetHeight : 70) + 28;
+            const y = readerCol.getBoundingClientRect().top + window.scrollY - offset;
             window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
         }
     }

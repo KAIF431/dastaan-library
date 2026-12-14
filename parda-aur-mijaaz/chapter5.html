@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../theme.css?v=2">
-    <link rel="stylesheet" href="chapter.css?v=6">
+    <link rel="stylesheet" href="chapter.css?v=7">
     <style>
         @view-transition { navigation: auto; }
         ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
@@ -77,30 +77,42 @@
 
     <div class="settings-overlay" id="settingsOverlay"></div>
 
-    <!-- 1120px DASTAAN MANUSCRIPT SHEET (zero repeated controls) -->
-    <div class="chapter-wrapper">
-        <main class="chapter-sheet">
-            <div class="chapter-header">
-                <span class="chapter-badge">Parda Aur Mijaaz</span>
-                <h1 class="chapter-title">Chapter 5</h1>
-                <div class="chapter-meta">
-                    <span id="read-time">Calculating...</span>
-                    <span id="word-count">Calculating...</span>
-                    <button type="button" class="focus-toggle-btn" id="focusModeBtn">👁️ Focus</button>
+    <!-- OPEN FULL-SCREEN EDITORIAL CHAPTER LAYOUT -->
+    <main class="chapter-shell">
+        <div class="chapter-spread">
+            <aside class="chapter-rail" aria-label="Chapter controls">
+                <div>
+                    <span class="chapter-badge">Parda Aur Mijaaz</span>
+                    <h1 class="chapter-title">Chapter 5</h1>
+                    <div class="chapter-meta">
+                        <span id="read-time">Calculating...</span>
+                        <span id="word-count">Calculating...</span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="part-tabs-container">
+                <div class="rail-section">
+                    <div class="rail-label">
+                        <span id="railPartLabel">Parts · 1 / 4</span>
+                    </div>
+                    <div class="part-tabs-container">
     <button class="part-tab active" onclick="switchPart(1)">Part 1</button><button class="part-tab" onclick="switchPart(2)">Part 2</button><button class="part-tab" onclick="switchPart(3)">Part 3</button><button class="part-tab" onclick="switchPart(4)">Part 4</button>
 </div>
+                </div>
 
-            <div class="manuscript-grid">
-                <aside class="manuscript-margin" aria-label="Reading notes">
-                    <span class="margin-part-status" id="marginPartStatus">Reading · Part 1 of 4</span>
-                    <p class="margin-motto">"Parda uska libaas nahi... mijaaz hai."</p>
-                    <p class="margin-tip">Select any line to highlight, copy, or share on WhatsApp.</p>
-                </aside>
+                <div class="rail-section">
+                    <div class="rail-label">
+                        <span>Progress</span>
+                        <span class="rail-pct" id="railProgressPct">0%</span>
+                    </div>
+                    <div class="rail-progress-track">
+                        <div class="rail-progress-fill" id="railProgressFill"></div>
+                    </div>
+                </div>
 
+                <button type="button" class="focus-toggle-btn" id="focusModeBtn">👁️ Focus</button>
+            </aside>
+
+            <section class="chapter-reader-col">
                 <article class="story-body">
 <div id="part-1" class="part-content active" style="display: block;">
 <p class="drop-cap">"Kabhi kabhi zindagi humein bhaagti hui nahi milti... balki khamosh kamron mein baith kar humein khud se milwati hai."</p>
@@ -400,20 +412,20 @@
 
 </div>
             </article>
-            </div>
 
-            <div class="part-continue-wrap" id="partContinueWrap" style="display: none;">
-                <button type="button" class="primary-button" id="partContinueBtn">Continue to Part 2 <span class="arrow">→</span></button>
-            </div>
+                <div class="part-continue-wrap" id="partContinueWrap" style="display: none;">
+                    <button type="button" class="primary-button" id="partContinueBtn">Continue to Part 2 <span class="arrow">→</span></button>
+                </div>
 
-            <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
+                <div class="scene-break">✦ &nbsp; ✦ &nbsp; ✦</div>
 
-            <nav class="chapter-end-nav" aria-label="Chapter navigation">
-                <a href="chapter4.html" class="secondary-button">← Chapter 4</a>
-                <a href="chapter6.html" class="primary-button">Continue to Chapter 6 <span class="arrow">→</span></a>
-            </nav>
-        </main>
-    </div>
+                <div class="chapter-end-nav" role="navigation" aria-label="Chapter navigation">
+                    <a href="chapter4.html" class="secondary-button">← Chapter 4</a>
+                    <a href="chapter6.html" class="primary-button">Continue to Chapter 6 <span class="arrow">→</span></a>
+                </div>
+            </section>
+        </div>
+    </main>
 
     <!-- FULL-WIDTH 3-COLUMN DASTAAN FOOTER -->
     <footer class="dastaan-footer">
@@ -462,7 +474,7 @@
 
     <button type="button" id="backToTop" aria-label="Back to top">↑</button>
 
-    <script src="chapter.js?v=5"></script>
+    <script src="chapter.js?v=6"></script>
     <script src="../theme.js"></script>
     <script>
         if (localStorage.getItem("novel_unlocked") === "true") {
