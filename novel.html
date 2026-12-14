@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Novel — Dastaan</title>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dastaan Novel">
+    <meta property="og:description" content="Read curated Urdu literature on Dastaan — Sukoon-e-Dil.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0c0907">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600&family=Montserrat:wght@300;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
+    <link rel="stylesheet" href="parda-aur-mijaaz/home.css?v=5">
+    <style>
+        @view-transition { navigation: auto; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.6s; animation-timing-function: ease; }
+        ::view-transition-group(novel-cover) { animation-duration: 0.6s; animation-timing-function: ease; }
+        html { background: #0c0907; }
+        html[data-theme="cream"] { background: #f8f4ee; }
+        .novel-loading-state {
+            min-height: 62vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center; gap: 1rem; padding: 3rem 1.5rem;
+        }
+        .novel-loading-state h2 { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 2rem; color: var(--accent-gold); }
+        .novel-loading-state p { color: var(--text-muted); max-width: 440px; }
+    </style>
+    <script>
+        (function() {
+            var t = localStorage.getItem("selectedTheme") || localStorage.getItem("parda_theme") || "dark";
+            document.documentElement.setAttribute("data-theme", t === "cream" ? "cream" : "dark");
+            document.documentElement.setAttribute("data-font", "literata");
+        })();
+    </script>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-outline" id="cursorOutline"></div>
+<div id="scrollProgress"></div>
+
+<header class="site-header dastaan-nav">
+    <a href="#" class="dn-logo" id="navNovelLogo">Dastaan</a>
+    <div class="dn-right">
+        <a href="allnovel.html" class="dn-link dn-back">← Dastaan</a>
+        <nav class="dn-links" aria-label="Sections">
+            <a href="#about" class="dn-link">Story</a>
+            <a href="#characters" class="dn-link">Characters</a>
+            <a href="#author" class="dn-link">Author</a>
+        </nav>
+        <div class="dn-actions">
+            <button type="button" class="dn-link" id="chaptersButton">Chapters</button>
+            <button type="button" class="dn-link" id="pardaHeaderSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">⚙️ Settings</button>
+        </div>
+    </div>
+</header>
+
+<div id="novelFallback" class="novel-loading-state">
+    <h2 id="fallbackTitle">Opening Novel...</h2>
+    <p id="fallbackDesc">Fetching the manuscript from the Dastaan archives.</p>
+    <a href="allnovel.html" class="secondary-button" id="fallbackBackBtn" style="display: none;">← Back to Dastaan Library</a>
+</div>
+
+<main class="dastaan-page-shell" id="novelMain" style="display: none;">
+    <!-- HERO SECTION -->
+    <section class="home-hero" id="home">
+        <div class="hero-grid-container">
+            <div class="hero-content">
+                <div class="hero-badge hero-stagger">
+                    <span class="pulse-dot"></span> <span id="heroBadgeText">AN URDU NOVEL</span>
+                </div>
+
+                <h1 class="hero-stagger" id="heroTitle"></h1>
+                <div class="hero-divider hero-stagger"></div>
+                <p class="hero-urdu hero-stagger" id="heroUrdu" style="display: none;"></p>
+                <p class="hero-description hero-stagger" id="heroDesc"></p>
+
+                <div class="hero-buttons hero-stagger">
+                    <a href="#" class="primary-button" id="mainReadBtn">
+                        <span class="btn-label">Continue Reading</span> <span class="arrow">→</span>
+                    </a>
+                    <button type="button" class="secondary-button" id="exploreIndexBtn">
+                        Explore Index
+                    </button>
+                </div>
+
+                <div class="hero-meta hero-stagger">
+                    <div class="meta-item">
+                        <small>AUTHOR</small>
+                        <strong id="metaAuthor"></strong>
+                    </div>
+                    <div class="meta-item">
+                        <small>PUBLISHED</small>
+                        <strong id="metaYear"></strong>
+                    </div>
+                    <div class="meta-item">
+                        <small>STATUS</small>
+                        <strong id="metaStatus"></strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual-card hero-cover-in">
+                <img id="heroCoverImg" src="" alt="Novel Cover" style="view-transition-name: novel-cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- THE CORE STORY -->
+    <section class="content-section open-section reveal" id="about">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>The Core Story</h2>
+                <p class="section-sub" id="coreSubtitle">Beneath the lines</p>
+            </div>
+            <span class="section-kicker">Synopsis</span>
+        </div>
+
+        <div class="synopsis-editorial">
+            <div class="synopsis-text" id="synopsisText"></div>
+
+            <aside class="synopsis-aside">
+                <div class="urdu-quote-card" id="sideQuoteCard" style="display: none;">
+                    <span class="quote-mark">✦</span>
+                    <p class="urdu-quote-inline" id="sideQuoteText"></p>
+                </div>
+
+                <div class="progress-box">
+                    <div class="progress-info">
+                        <span>Novel Status</span>
+                        <strong id="progressBadgeText">Complete</strong>
+                    </div>
+                    <p class="progress-sub" id="progressSubText">Chapters Available</p>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- CHARACTERS & SOULS -->
+    <section class="content-section open-section reveal" id="characters">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>Characters &amp; Souls</h2>
+                <p class="section-sub">Protagonists &amp; unspoken dynamics</p>
+            </div>
+            <span class="section-kicker">Profiles</span>
+        </div>
+
+        <div class="character-grid" id="characterGrid"></div>
+
+        <div class="rel-map-wrapper reveal" id="relMapWrapper" style="display: none;">
+            <h3>Character Relationship Web</h3>
+            <div class="rel-map">
+                <div class="rel-node" id="relNodeA"></div>
+                <div class="rel-line">
+                    <span id="relDynamicText">Unspoken Bonds</span>
+                </div>
+                <div class="rel-node" id="relNodeB"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT THE AUTHOR -->
+    <section class="content-section open-section reveal" id="author">
+        <div class="section-heading dastaan-heading">
+            <div>
+                <h2>About The Author</h2>
+                <p class="section-sub">The mind behind the novel</p>
+            </div>
+            <span class="section-kicker">Writer</span>
+        </div>
+
+        <div class="author-card-wrapper">
+            <div class="author-card dastaan-card reveal">
+                <div class="author-badge" id="authorInitial" aria-hidden="true">M</div>
+                <div class="author-info">
+                    <h3 id="authorName"></h3>
+                    <span class="author-tagline" id="authorTagline">Writer &amp; Storyteller</span>
+                    <div class="author-bio" id="authorBio"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MORE ON DASTAAN -->
+    <section class="content-section open-section more-dastaan-section reveal">
+        <div class="more-dastaan-box">
+            <div>
+                <span class="section-kicker">Dastaan · Sukoon-e-Dil</span>
+                <h2>More on Dastaan</h2>
+                <p>Return to the main library to explore curated Urdu novels crafted for quiet reflection and timeless storytelling.</p>
+            </div>
+            <a href="allnovel.html" class="secondary-button">← Back to Dastaan Library</a>
+        </div>
+    </section>
+</main>
+
+<!-- FULL-WIDTH SIGNATURE QUOTE BAND -->
+<section class="quote-band reveal" id="quoteBand" style="display: none;">
+    <div class="quote-band-bg" aria-hidden="true"></div>
+    <div class="quote-band-inner">
+        <p class="quote-band-text" id="quoteBandText"></p>
+        <p class="quote-band-author" id="quoteBandAuthor"></p>
+    </div>
+</section>
+
+<!-- FULL-WIDTH DASTAAN FOOTER -->
+<footer class="dastaan-footer" id="novelFooter" style="display: none;">
+    <div class="dastaan-footer-grid">
+        <div>
+            <h4 class="footer-title" id="footerNovelTitle">Dastaan</h4>
+            <p class="footer-desc" id="footerNovelDesc"></p>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Quick Navigation</h4>
+            <ul class="footer-nav">
+                <li><a href="allnovel.html">Dastaan Library</a></li>
+                <li><a href="#about">Story</a></li>
+                <li><a href="#characters">Characters</a></li>
+                <li><a href="#author">Author</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="footer-col-title">Connect</h4>
+            <div class="footer-connect">
+                <a href="#" class="footer-contact" id="openContactLink">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom" id="footerBottom">&copy; 2026 Dastaan Sukoon-e-Dil.</div>
+</footer>
+
+<!-- ANIMATED FLOATING CHAPTERS SIDEBAR -->
+<aside class="chapter-drawer" id="chapterDrawer" aria-label="Chapters Index">
+    <div class="drawer-header">
+        <div>
+            <span class="drawer-kicker" id="drawerNovelKicker">Dastaan</span>
+            <h3>Chapters Index</h3>
+        </div>
+        <button type="button" class="drawer-close" id="closeChapters" aria-label="Close chapters">✕</button>
+    </div>
+    <div class="drawer-content" id="drawerChapterList"></div>
+</aside>
+
+<!-- CONTACT MODAL -->
+<div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="contactTitle">Get In Touch</h3>
+            <button type="button" class="settings-close" id="closeContact" aria-label="Close contact form">✕</button>
+        </div>
+        <form id="contactForm" class="contact-form">
+            <input type="hidden" name="access_key" value="78b08615-65ca-4c89-a320-b21b236bba26">
+            <input type="hidden" name="subject" id="contactSubject" value="New Message from Dastaan Novel (Contact Us)">
+            <input type="text" id="contactName" name="name" placeholder="Your Name" required>
+            <input type="email" id="contactEmail" name="email" placeholder="Your Email" required>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Your Message or Query..." required></textarea>
+            <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="primary-button" style="width: 100%;">Send Message</button>
+        </form>
+    </div>
+</div>
+
+<div class="settings-overlay" id="settingsOverlay"></div>
+
+<script src="novel-engine.js?v=1"></script>
+<script src="theme.js"></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>

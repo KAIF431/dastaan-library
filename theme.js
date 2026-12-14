@@ -122,6 +122,9 @@
                 <button type="button" class="settings-opt-btn ${current === 'dark' ? 'active' : ''}" data-set-theme="dark" aria-pressed="${current === 'dark'}" onclick="window.setTheme('dark')">🌙 Dark Gold</button>
                 <button type="button" class="settings-opt-btn ${current === 'cream' ? 'active' : ''}" data-set-theme="cream" aria-pressed="${current === 'cream'}" onclick="window.setTheme('cream')">📜 Cream Sepia</button>
             </div>
+            <div data-install-dastaan style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-color); text-align: center;">
+                <button type="button" class="settings-opt-btn" style="width: 100%; border-color: var(--accent-gold); color: var(--accent-gold); font-weight: 600;">📲 Install Dastaan App</button>
+            </div>
         `;
 
         document.body.appendChild(overlay);

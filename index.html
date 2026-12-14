@@ -23,6 +23,10 @@
         @keyframes dastaanPageIn { from { opacity: 0; } to { opacity: 1; } }
         html.cream { background: #efe6d8; }
     </style>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
@@ -237,6 +241,9 @@
             Paths of love, faith and transformation that change the soul...
         </p>
         <a href="allnovel.html" class="btn" onclick="goNext(event)">Start Reading →</a>
+        <div style="margin-top: 18px;">
+            <button type="button" data-install-dastaan style="background: transparent; border: 1px solid rgba(197,160,89,0.45); color: #c5a059; padding: 8px 20px; border-radius: 999px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;">📲 Install App</button>
+        </div>
     </section>
 
     <footer style="position:absolute; bottom:20px; width:100%; text-align:center; font-size:13px; color:#c5a05999;">
@@ -308,5 +315,6 @@
             canvas.height = window.innerHeight;
         });
     </script>
+    <script src="pwa.js" defer></script>
 </body>
 </html>

@@ -24,6 +24,10 @@
     <meta property="og:image" content="https://kaif431.github.io/dastaan-library/tawaaf_e_zanjeer.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0c0907">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -222,7 +226,7 @@
             .cursor-dot, .cursor-outline { display: none; }
             body { cursor: auto; }
             nav.scrolled { padding: 10px 20px; }
-            #navLinks.flex-col #pardaHeaderSettingsBtn { display: none; }
+            #navLinks.flex-col #pardaHeaderSettingsBtn, #navLinks.flex-col [data-install-dastaan] { display: none; }
             .text-7xl { font-size: 3.5rem; line-height: 1; }
             .text-9xl { font-size: 4.5rem; line-height: 1; }
             .novel-card img { height: 260px; }
@@ -293,14 +297,16 @@
         </a>
         
         <div class="md:hidden flex items-center gap-5">
+            <button type="button" class="text-[10px] uppercase tracking-[0.2em] gold-text border border-gold/40 rounded-full px-3 py-1 bg-transparent cursor-pointer" data-install-dastaan aria-label="Install Dastaan app">Install</button>
             <button type="button" class="text-xl gold-text cursor-pointer bg-transparent border-0" id="mobileSettingsBtn" aria-label="Theme settings" onclick="window.openSettingsModal(event)">&#9881;&#xFE0E;</button>
             <button type="button" class="text-2xl gold-text cursor-pointer bg-transparent border-0" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
         </div>
 
-        <div class="hidden md:flex space-x-12 text-[10px] tracking-[0.4em] uppercase opacity-60" id="navLinks">
+        <div class="hidden md:flex space-x-10 text-[10px] tracking-[0.36em] uppercase opacity-60" id="navLinks">
             <a href="#novelGrid" class="hover:text-gold hover:opacity-100 transition">Library</a>
             <a href="#authors-section" class="hover:text-gold hover:opacity-100 transition">Authors</a>
             <a href="#why-dastaan" class="hover:text-gold hover:opacity-100 transition">Why Dastaan</a>
+            <a href="#" data-install-dastaan class="hover:text-gold hover:opacity-100 transition cursor-pointer">📲 Install App</a>
             <a href="#" id="pardaHeaderSettingsBtn" onclick="window.openSettingsModal(event)" class="hover:text-gold hover:opacity-100 transition cursor-pointer">⚙️ Settings</a>
         </div>
     </nav>
@@ -392,7 +398,7 @@
 
     <div id="novelGrid" class="max-w-4xl mx-auto text-center mb-20 px-6 reveal">
         <div class="flex flex-wrap justify-center gap-4">
-            <button onclick="filterCategory('all', this)" class="cat-btn active px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">📚 All Novels (7)</button>
+            <button onclick="filterCategory('all', this)" id="allNovelsFilterBtn" class="cat-btn active px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">📚 All Novels (7)</button>
             <button onclick="filterCategory('top', this)" class="cat-btn px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">🔥 Top Masterpieces</button>
             <button onclick="filterCategory('classic', this)" class="cat-btn px-8 py-2 border border-white/10 text-[10px] uppercase tracking-widest rounded-full hover:border-vintage-gold transition">📜 Classic Sagas</button>
         </div>
@@ -403,7 +409,7 @@
             <!-- TAWAAF-E-ZANJEER: link abhi tayyar nahi.
                  Link aane par neeche wala <span ...>Coming Soon</span> hata kar yeh likh dena:
                  <a href="NOVEL-KI-LINK" class="btn-elite">Read Now</a> -->
-            <div class="novel-card reveal rounded-xl" data-category="top">
+            <div class="novel-card reveal rounded-xl" data-category="top" data-slug="tawaaf-e-zanjeer">
                 <img src="tawaaf_e_zanjeer.jpg" alt="Tawaaf-e-Zanjeer cover" loading="lazy">
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text tracking-widest uppercase font-bold">✨ New Release</span></div>
@@ -414,7 +420,7 @@
                 </div>
             </div>
 
-            <div class="novel-card reveal rounded-xl" data-category="top">
+            <div class="novel-card reveal rounded-xl" data-category="top" data-slug="peer-e-kamil">
                 <img src="peere_kamil.jpg" alt="Peer-e-Kamil cover" loading="lazy">
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.9</span></div>
@@ -425,7 +431,7 @@
                 </div>
             </div>
 
-            <div class="novel-card reveal rounded-xl" data-category="top">
+            <div class="novel-card reveal rounded-xl" data-category="top" data-slug="parda-aur-mijaaz">
                 <img src="parda_aur_mijaaz.jpg" alt="Parda aur Mijaaz cover" loading="lazy">
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.8</span></div>
@@ -436,7 +442,7 @@
                 </div>
             </div>
 
-            <div class="novel-card reveal rounded-xl" data-category="classic">
+            <div class="novel-card reveal rounded-xl" data-category="classic" data-slug="aab-e-hayat">
                 <img src="aabe-hayat.jpg" alt="Aab-e-Hayat cover" loading="lazy">
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.7</span></div>
@@ -447,7 +453,7 @@
                 </div>
             </div>
 
-            <div class="novel-card reveal rounded-xl" data-category="classic">
+            <div class="novel-card reveal rounded-xl" data-category="classic" data-slug="ishq-e-aatish">
                 <img src="ishq_aatish.jpg" alt="Ishq-e-Aatish cover" loading="lazy">
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★☆</span><span class="text-[11px] opacity-40 font-bold">4.4</span></div>
@@ -458,7 +464,7 @@
                 </div>
             </div>
 
-            <div class="novel-card reveal rounded-xl" data-category="classic">
+            <div class="novel-card reveal rounded-xl" data-category="classic" data-slug="namal">
                 <img src="namal.jpg" alt="Namal cover" loading="lazy">
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★★</span><span class="text-[11px] opacity-40 font-bold">4.6</span></div>
@@ -469,7 +475,7 @@
                 </div>
             </div>
 
-            <div class="novel-card reveal rounded-xl" data-category="classic">
+            <div class="novel-card reveal rounded-xl" data-category="classic" data-slug="amar-bail">
                 <img src="amarbail.jpg" alt="Amar Bail cover" loading="lazy">
                 <div class="p-10 text-center">
                     <div class="flex justify-center items-center gap-2 mb-2"><span class="text-[10px] gold-text">★★★★☆</span><span class="text-[11px] opacity-40 font-bold">4.3</span></div>
@@ -680,12 +686,26 @@
             scrollToGrid();
         }
 
-        // Initialize Continue Reading Banner (connects Parda Aur Mijaaz progress)
+        // Initialize Continue Reading Banner (supports Parda + dynamic novels)
         function updateResumeBanner() {
             const banner = document.getElementById('continueReadingBanner');
             const text = document.getElementById('continueReadingText');
             const btn = document.getElementById('continueReadingBtn');
             if (!banner || !text || !btn) return;
+
+            try {
+                const dynRaw = localStorage.getItem('dastaan_last_read_any');
+                if (dynRaw) {
+                    const d = JSON.parse(dynRaw);
+                    if (d && d.slug && d.chapter && d.href) {
+                        text.innerText = `${d.title} — Chapter ${d.chapter}`;
+                        btn.href = d.href;
+                        banner.classList.remove('hidden');
+                        banner.style.display = 'flex';
+                        return;
+                    }
+                }
+            } catch (e) {}
 
             let pardaCh = '';
             try { pardaCh = localStorage.getItem('last_read_chapter') || ''; } catch (e) {}
@@ -702,6 +722,112 @@
         }
         window.addEventListener('DOMContentLoaded', updateResumeBanner);
         window.addEventListener('pageshow', updateResumeBanner);
+
+        // Load published novels from data/novels.json (upgrades matching Coming Soon cards or appends new cards)
+        function bindCoverViewTransitions() {
+            document.querySelectorAll('a[href^="parda-aur-mijaaz/"], a[href^="novel.html"]').forEach(a => {
+                if (a.dataset.vtBound) return;
+                a.dataset.vtBound = '1';
+                a.addEventListener('click', () => {
+                    const box = a.closest('.novel-card, section');
+                    const img = box && box.querySelector('img');
+                    document.querySelectorAll('img').forEach(i => { i.style.viewTransitionName = ''; });
+                    if (img) img.style.viewTransitionName = 'novel-cover';
+                });
+            });
+        }
+
+        function buildDynamicCardBadge(novel) {
+            const wrap = document.createElement('div');
+            wrap.className = 'flex justify-center items-center gap-2 mb-2';
+            if (novel.rating && /^\d+(\.\d+)?$/.test(String(novel.rating).trim())) {
+                const stars = document.createElement('span');
+                stars.className = 'text-[10px] gold-text';
+                stars.textContent = '★★★★★';
+                const num = document.createElement('span');
+                num.className = 'text-[11px] opacity-40 font-bold';
+                num.textContent = String(novel.rating).trim();
+                wrap.appendChild(stars);
+                wrap.appendChild(num);
+            } else {
+                const tag = document.createElement('span');
+                tag.className = 'text-[10px] gold-text tracking-widest uppercase font-bold';
+                tag.textContent = `✨ ${novel.rating || novel.status || 'New Release'}`;
+                wrap.appendChild(tag);
+            }
+            return wrap;
+        }
+
+        function populateNovelCard(card, novel) {
+            card.textContent = '';
+            card.setAttribute('data-category', novel.category === 'classic' ? 'classic' : 'top');
+            card.setAttribute('data-slug', novel.slug);
+
+            const img = document.createElement('img');
+            img.src = novel.cover || 'cover.jpg';
+            img.alt = `${novel.title} cover`;
+            img.loading = 'lazy';
+
+            const body = document.createElement('div');
+            body.className = 'p-10 text-center';
+
+            const h3 = document.createElement('h3');
+            h3.className = 'text-3xl serif italic gold-text';
+            h3.textContent = novel.title;
+
+            const authorP = document.createElement('p');
+            authorP.className = 'text-[10px] tracking-widest uppercase opacity-40 mt-2 mb-4';
+            authorP.textContent = novel.author || 'Mohammad';
+
+            const tagP = document.createElement('p');
+            tagP.className = 'serif italic text-sm opacity-70 leading-relaxed mb-8';
+            tagP.textContent = novel.cardTagline || novel.tagline || '';
+
+            const link = document.createElement('a');
+            link.href = `novel.html?n=${encodeURIComponent(novel.slug)}`;
+            link.className = 'btn-elite';
+            link.textContent = 'Read Now';
+
+            body.appendChild(buildDynamicCardBadge(novel));
+            body.appendChild(h3);
+            body.appendChild(authorP);
+            body.appendChild(tagP);
+            body.appendChild(link);
+            card.appendChild(img);
+            card.appendChild(body);
+        }
+
+        function loadPublishedNovels() {
+            fetch('data/novels.json?t=' + Date.now())
+                .then(r => { if (!r.ok) throw new Error('no catalog'); return r.json(); })
+                .then(list => {
+                    if (!Array.isArray(list) || !list.length) return;
+                    const grid = document.getElementById('mainGrid');
+                    if (!grid) return;
+
+                    list.forEach(novel => {
+                        if (!novel || !novel.slug || novel.slug === 'parda-aur-mijaaz') return;
+                        let card = grid.querySelector(`.novel-card[data-slug="${CSS.escape(novel.slug)}"]`);
+                        if (!card) {
+                            card = document.createElement('div');
+                            card.className = 'novel-card reveal rounded-xl active';
+                            grid.appendChild(card);
+                        }
+                        populateNovelCard(card, novel);
+                    });
+
+                    const allBtn = document.getElementById('allNovelsFilterBtn');
+                    if (allBtn) {
+                        const count = grid.querySelectorAll('.novel-card').length;
+                        allBtn.textContent = `📚 All Novels (${count})`;
+                    }
+                    bindCoverViewTransitions();
+                    applyFilters();
+                    handleScroll();
+                })
+                .catch(() => {});
+        }
+        window.addEventListener('DOMContentLoaded', loadPublishedNovels);
         // Quote strip: one quote at a time, fading out and in every 6 seconds
         (function () {
             const quotes = [
@@ -724,12 +850,7 @@
         })();
 
         // Opening a novel: its cover glides into the novel's home page (same view-transition-name there)
-        document.querySelectorAll('a[href^="parda-aur-mijaaz/"]').forEach(a => a.addEventListener('click', () => {
-            const box = a.closest('.novel-card, section');
-            const img = box && box.querySelector('img');
-            document.querySelectorAll('img').forEach(i => { i.style.viewTransitionName = ''; });
-            if (img) img.style.viewTransitionName = 'novel-cover';
-        }));
+        bindCoverViewTransitions();
         window.addEventListener('pageshow', () => { document.querySelectorAll('img').forEach(i => { i.style.viewTransitionName = ''; }); });
 
         // Older browsers: fade out before going back to the entry page (newer ones use @view-transition)
@@ -750,5 +871,6 @@
         navLinks.addEventListener('click', (e) => { if (e.target.closest('a') && menuBtn.getAttribute('aria-expanded') === 'true') menuBtn.click(); });
     </script>
     <script src="theme.js"></script>
+    <script src="pwa.js" defer></script>
 </body>
 </html>
