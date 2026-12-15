@@ -426,6 +426,7 @@ document.addEventListener('selectionchange', () => {
         let leftPos = rect.left + (rect.width / 2) - 125;
         let topPos = rect.top - 52;
         if (leftPos < 10) leftPos = 10;
+        if (leftPos + 260 > window.innerWidth) leftPos = Math.max(10, window.innerWidth - 270);
         if (topPos < 10) topPos = rect.bottom + 10;
         shareBar.style.left = `${leftPos}px`;
         shareBar.style.top = `${topPos}px`;

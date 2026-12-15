@@ -1,4 +1,4 @@
-const CACHE_NAME = "dastaan-shell-v1";
+const CACHE_NAME = "dastaan-shell-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",

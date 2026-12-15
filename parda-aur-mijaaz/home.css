@@ -231,6 +231,7 @@ body[data-theme="cream"] .hero-badge {
     font-size: clamp(1.3rem, 2vw, 1.68rem);
     color: var(--accent-gold); line-height: 1.85;
     width: fit-content; max-width: 100%;
+    white-space: pre-line;
     direction: rtl; text-align: right; margin: 0 0 0.85rem 0;
 }
 

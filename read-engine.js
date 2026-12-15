@@ -299,10 +299,10 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
     document.body.appendChild(shareBar);
 
-    document.addEventListener("mouseup", () => {
+    function handleSelectionChange() {
         const selection = window.getSelection();
-        const selectedText = selection.toString().trim();
-        if (selectedText.length > 5 && selectedText.length < 500) {
+        const selectedText = selection ? selection.toString().trim() : "";
+        if (selectedText.length > 5 && selectedText.length < 500 && selection.rangeCount > 0) {
             const range = selection.getRangeAt(0);
             if (!range.commonAncestorContainer.parentElement || !range.commonAncestorContainer.parentElement.closest(".story-body")) {
                 shareBar.classList.remove("active");
@@ -312,6 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
             let leftPos = rect.left + (rect.width / 2) - 125;
             let topPos = rect.top - 52;
             if (leftPos < 10) leftPos = 10;
+            if (leftPos + 260 > window.innerWidth) leftPos = Math.max(10, window.innerWidth - 270);
             if (topPos < 10) topPos = rect.bottom + 10;
             shareBar.style.left = `${leftPos}px`;
             shareBar.style.top = `${topPos}px`;
@@ -341,6 +342,13 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
             shareBar.classList.remove("active");
         }
+    }
+
+    document.addEventListener("mouseup", handleSelectionChange);
+    let selTimer;
+    document.addEventListener("selectionchange", () => {
+        clearTimeout(selTimer);
+        selTimer = setTimeout(handleSelectionChange, 180);
     });
 
     document.addEventListener("click", (e) => {
@@ -377,8 +385,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     Promise.all([
-        fetch("data/novels.json?t=" + Date.now()).then((r) => { if (!r.ok) throw new Error("catalog"); return r.json(); }),
-        fetch(`content/${encodeURIComponent(slug)}/chapters.json?t=` + Date.now()).then((r) => { if (!r.ok) throw new Error("chapters"); return r.json(); })
+        fetch("data/novels.json").then((r) => { if (!r.ok) throw new Error("catalog"); return r.json(); }),
+        fetch(`content/${encodeURIComponent(slug)}/chapters.json`).then((r) => { if (!r.ok) throw new Error("chapters"); return r.json(); })
     ])
     .then(([novels, chapterData]) => {
         const novel = Array.isArray(novels) ? novels.find((item) => item && item.slug === slug) : null;

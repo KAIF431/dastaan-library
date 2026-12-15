@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    fetch("data/novels.json?t=" + Date.now())
+    fetch("data/novels.json")
         .then((res) => {
             if (!res.ok) throw new Error("Catalog fetch failed");
             return res.json();
