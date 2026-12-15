@@ -1,5 +1,52 @@
 [
   {
+    "slug": "tawaaf-e-zanjeer",
+    "title": "Tawaaf-e-Zanjeer",
+    "titlePrefix": "Tawaaf",
+    "titleAccent": "-e-Zanjeer",
+    "tagline": "When the chains of the past circle back again, even love becomes a secret.",
+    "cardTagline": "When the chains of the past circle back again, even love becomes a secret.",
+    "heroDescription": "When the chains of the past circle back again, even love becomes a secret. A story of Istanbul, a hidden diary, and a heart finding its way back to its Lord.",
+    "urduLine": "جب ماضی کی زنجیریں دوبارہ طواف کرتی ہیں،\nتو محبت بھی ایک راز بن جاتی ہے",
+    "author": "Mohammad",
+    "authorTagline": "Writer & Storyteller",
+    "authorBio": [
+      "Mohammad is an imaginative and emotionally driven writer who finds stories in ordinary moments. His writing focuses on love, faith, family, friendship, modesty, and the emotions that quietly shape a person's life.",
+      "He believes that the most beautiful stories are not always about extraordinary people, but about ordinary people experiencing extraordinary emotions. His imagination often explores the connection between love and spirituality, where feelings are not merely about attraction, but about respect, patience, and the search for something pure.",
+      "Through his stories, Mohammad tries to turn simple moments into memories that stay with the reader long after the story ends."
+    ],
+    "year": "2026",
+    "category": "top",
+    "status": "New Release",
+    "rating": "New Release",
+    "cover": "content/tawaaf-e-zanjeer/cover.jpg",
+    "coreSubtitle": "Chains That Circle Back",
+    "coreLead": "“Tawaaf-e-Zanjeer” begins on the shore of Florya Beach in Istanbul, where Izna Fatima sits in the evening light, softly reading the translation of Surah Ar-Rahman. Her quiet world changes the day she sees a young man break free from the mansion beside her home, only to be caught and taken back.",
+    "coreParagraphs": [
+      "Who is he, and why is he kept behind a locked door? The search for an answer leads Izna to a diary that holds a love story, a deception, and the truth behind the Zanjeer.",
+      "It is a story of broken trust and slow healing, of a family that carried its pain in silence, and of hearts that, after every circle of suffering, find their way back to their Lord."
+    ],
+    "signatureQuote": "Jab maazi ki zanjeerein dobara tawaaf karti hain, to mohabbat bhi ek raaz ban jaati hai.",
+    "relDynamic": "A Diary, A Secret & A Healing",
+    "characters": [
+      {
+        "name": "Izna Fatima",
+        "role": "Protagonist · 01",
+        "bio": "A gentle, devout girl of Istanbul who finds her peace in the Qur'an by the sea. Her soft heart and quiet courage pull her into a story she cannot leave unfinished.",
+        "shortHint": "Gentle and devout soul of Istanbul whose quiet courage uncovers a hidden diary."
+      },
+      {
+        "name": "Umar",
+        "role": "Protagonist · 02",
+        "bio": "A young man who lived life on his own terms. He believed in Allah but stayed distant from prayer, unaware that life had already decided something else for him.",
+        "shortHint": "Young man behind locked doors whose unspoken past changes everything."
+      }
+    ],
+    "chaptersCount": 20,
+    "completedLabel": "Complete (20 Chapters)",
+    "locked": false
+  },
+  {
     "slug": "peer-e-kamil",
     "title": "Peer-e-Kamil",
     "titlePrefix": "Peer-e-",
